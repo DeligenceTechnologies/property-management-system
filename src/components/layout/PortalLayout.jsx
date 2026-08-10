@@ -1,0 +1,246 @@
+// Import useState for the small profile menu
+import { useState } from 'react'
+
+// Import NavLink to show active sidebar navigation links
+import { NavLink, useNavigate } from 'react-router-dom'
+
+// Import Redux hooks for logout
+import { useDispatch } from 'react-redux'
+
+// Import icons for the shared portal layout
+import {
+  BellRing,
+  Building2,
+  FileText,
+  Home,
+  LogOut,
+  UserRound,
+  UsersRound,
+} from 'lucide-react'
+
+// Import logout action that clears Supabase session and Redux state
+import { logoutUser } from '../../redux/slices/authSlice'
+
+// PortalLayout is the common layout for dashboard and document pages
+function PortalLayout({ role, title, subtitle, userName, children }) {
+  // Dispatch lets this layout call Redux logout
+  const dispatch = useDispatch()
+
+  // Navigate sends the user back to login after logout
+  const navigate = useNavigate()
+
+  // State for opening and closing the profile dropdown
+  const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
+
+  // Decide dashboard route by role
+  const dashboardPath = role === 'manager' ? '/manager' : '/tenant'
+
+  // Decide notifications route for tenant sidebar
+  const notificationsPath = '/tenant/notifications'
+
+  // Decide profile route by role
+  const profilePath = role === 'manager' ? '/manager/profile' : '/tenant/profile'
+
+  // Use role-based colors instead of a single blue theme everywhere
+  const roleTheme =
+    role === 'manager'
+      ? {
+          panel: 'bg-violet-700 shadow-violet-700/20',
+          activeLink: 'bg-violet-50 text-violet-700',
+          eyebrow: 'text-violet-700',
+          avatar: 'bg-amber-100 text-amber-700',
+        }
+      : {
+          panel: 'bg-emerald-700 shadow-emerald-700/20',
+          activeLink: 'bg-emerald-50 text-emerald-700',
+          eyebrow: 'text-emerald-700',
+          avatar: 'bg-teal-100 text-teal-700',
+        }
+
+  // Store sidebar links in an array so the sidebar is easy to extend later
+  const sidebarLinks = [
+    {
+      label: 'Dashboard',
+      path: dashboardPath,
+      icon: Home,
+    },
+    ...(role === 'manager'
+      ? [
+          {
+            label: 'Manage Tenants',
+            path: '/manager/tenants',
+            icon: UsersRound,
+          },
+          {
+            label: 'Building',
+            path: '/manager/buildings',
+            icon: Building2,
+          },
+        ]
+      : []),
+    ...(role === 'tenant'
+      ? [
+          {
+            label: 'Documents',
+            path: '/tenant/documents',
+            icon: FileText,
+          },
+          {
+            label: 'Notifications',
+            path: notificationsPath,
+            icon: BellRing,
+          },
+        ]
+      : []),
+    {
+      label: 'Profile',
+      path: profilePath,
+      icon: UserRound,
+    },
+  ]
+
+  // Logout clears Supabase session, clears Redux, and redirects to login
+  const handleLogout = async () => {
+    // Clear Redux on logout after Supabase signOut succeeds
+    await dispatch(logoutUser())
+
+    // Send user back to the login page
+    navigate('/')
+  }
+
+  // Return the shared portal shell
+  return (
+    <div className="flex min-h-screen bg-slate-50">
+      {/* Left sidebar starts */}
+      <aside className="hidden w-64 border-r border-slate-200 bg-white p-5 lg:block">
+        {/* Product and role block */}
+        <div className={`rounded-2xl p-4 text-white shadow-lg ${roleTheme.panel}`}>
+          <p className="text-sm font-semibold uppercase tracking-wide opacity-80">
+            Property Manage
+          </p>
+          <h1 className="mt-2 text-xl font-bold">
+            {role === 'manager' ? 'Manager Portal' : 'Tenant Portal'}
+          </h1>
+        </div>
+
+        {/* Sidebar navigation */}
+        <nav className="mt-6 space-y-2">
+          {sidebarLinks.map((link) => {
+            // Store icon component before rendering it
+            const LinkIcon = link.icon
+
+            // Return one sidebar link
+            return (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                end={link.path === dashboardPath}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold ${
+                    isActive ? roleTheme.activeLink : 'text-slate-600 hover:bg-slate-100'
+                  }`
+                }
+              >
+                <LinkIcon size={18} />
+                {link.label}
+              </NavLink>
+            )
+          })}
+        </nav>
+      </aside>
+
+      {/* Right content area starts */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Shared header starts */}
+        <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            {/* Page title */}
+            <div className="min-w-0">
+              <p className={`text-sm font-semibold uppercase tracking-wide ${roleTheme.eyebrow}`}>
+                {role === 'manager' ? 'Manager' : 'Tenant'}
+              </p>
+              <h2 className="mt-1 wrap-break-word text-xl font-bold text-slate-950 sm:text-2xl">
+                {title}
+              </h2>
+              {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+            </div>
+
+            {/* Header user area */}
+            <div className="flex shrink-0 items-center gap-3">
+              <div className="relative">
+                {/* Profile dropdown button */}
+                <button
+                  type="button"
+                  onClick={() => setIsProfileMenuOpen((currentValue) => !currentValue)}
+                  className="flex max-w-full items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+                >
+                  <div className={`flex h-9 w-9 items-center justify-center rounded-full ${roleTheme.avatar}`}>
+                    <UserRound size={18} />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-sm font-bold text-slate-900">{userName || 'User'}</p>
+                    <p className="text-xs font-semibold capitalize text-slate-500">{role}</p>
+                  </div>
+                </button>
+
+                {/* Profile dropdown menu */}
+                {isProfileMenuOpen && (
+                  <div className="absolute right-0 z-20 mt-2 w-48 rounded-xl border border-slate-200 bg-white p-2 shadow-xl">
+                    <NavLink
+                      to={profilePath}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100"
+                    >
+                      <UserRound size={16} />
+                      Profile
+                    </NavLink>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-red-600 hover:bg-red-50"
+                    >
+                      <LogOut size={16} />
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Main page content starts */}
+        <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8">{children}</main>
+      </div>
+
+      {/* Mobile navigation appears when desktop sidebar is hidden */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-2 py-2 shadow-2xl shadow-slate-900/10 backdrop-blur lg:hidden">
+        <div className="flex items-center gap-2 overflow-x-auto">
+          {sidebarLinks.map((link) => {
+            // Store icon component before rendering it
+            const LinkIcon = link.icon
+
+            // Return one mobile navigation link
+            return (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                end={link.path === dashboardPath}
+                className={({ isActive }) =>
+                  `flex min-w-20 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-bold ${
+                    isActive ? roleTheme.activeLink : 'text-slate-500 hover:bg-slate-100'
+                  }`
+                }
+              >
+                <LinkIcon size={18} />
+                <span className="whitespace-nowrap">{link.label}</span>
+              </NavLink>
+            )
+          })}
+        </div>
+      </nav>
+    </div>
+  )
+}
+
+// Export PortalLayout so pages can share the same sidebar and header
+export default PortalLayout

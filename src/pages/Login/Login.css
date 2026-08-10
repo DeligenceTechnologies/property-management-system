@@ -1,0 +1,11 @@
+/* Page-specific helper styles for the login screen */
+.login-page {
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.13), transparent 32rem),
+    linear-gradient(135deg, #eff6ff 0%, #f8fbff 45%, #e9f3ff 100%);
+}
+
+/* Keep inputs from showing browser-specific default shadows */
+.login-page input {
+  box-shadow: none;
+}

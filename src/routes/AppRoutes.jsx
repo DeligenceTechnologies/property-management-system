@@ -1,0 +1,58 @@
+// Import Routes and Route from React Router DOM
+import { Navigate, Route, Routes } from 'react-router-dom'
+
+// Import page components for each route
+import Login from '../pages/Login/Login'
+import ManagerDashboard from '../pages/Manager/ManagerDashboard'
+import ManageBuildings from '../pages/Manager/Buildings/ManageBuildings'
+import ManagerProfile from '../pages/Manager/Profile/ManagerProfile'
+import ManageTenants from '../pages/Manager/Tenants/ManageTenants'
+import TenantDetails from '../pages/Manager/Tenants/TenantDetails'
+import TenantDashboard from '../pages/Tenant/TenantDashboard'
+import TenantDocuments from '../pages/Tenant/Documents/TenantDocuments'
+import TenantNotifications from '../pages/Tenant/Notifications/TenantNotifications'
+import TenantProfile from '../pages/Tenant/Profile/TenantProfile'
+
+// AppRoutes component starts here
+function AppRoutes() {
+  // Return all page routes for this app
+  return (
+    <Routes>
+      {/* Login page route */}
+      <Route path="/" element={<Login />} />
+
+      {/* Tenant dashboard route */}
+      <Route path="/tenant" element={<TenantDashboard />} />
+
+      {/* Tenant documents route */}
+      <Route path="/tenant/documents" element={<TenantDocuments />} />
+
+      {/* Tenant notifications route */}
+      <Route path="/tenant/notifications" element={<TenantNotifications />} />
+
+      {/* Tenant profile route */}
+      <Route path="/tenant/profile" element={<TenantProfile />} />
+
+      {/* Manager dashboard route */}
+      <Route path="/manager" element={<ManagerDashboard />} />
+
+      {/* Manager building module route */}
+      <Route path="/manager/buildings" element={<ManageBuildings />} />
+
+      {/* Manager tenant list route */}
+      <Route path="/manager/tenants" element={<ManageTenants />} />
+
+      {/* Manager selected tenant details route */}
+      <Route path="/manager/tenants/:tenantId" element={<TenantDetails />} />
+
+      {/* Manager profile route */}
+      <Route path="/manager/profile" element={<ManagerProfile />} />
+
+      {/* Redirect unknown routes back to login */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
+
+// Export routes so App.jsx can use them
+export default AppRoutes
