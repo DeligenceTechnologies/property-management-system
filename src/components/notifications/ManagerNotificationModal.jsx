@@ -19,6 +19,8 @@ function ManagerNotificationModal({
   formValues,
   isSaving, 
   errorMessage,
+  scopeLabel = 'Personal',
+  helperText = 'Scope is personal because this notification belongs to the selected tenant.',
   onClose,
   onFormChange,
   onSubmit,
@@ -62,9 +64,7 @@ function ManagerNotificationModal({
             <h2 className="text-2xl font-bold text-slate-950">
               {isEditMode ? 'Update Notification' : 'Create Notification'}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Scope is personal because this notification belongs to the selected tenant.
-            </p>
+            <p className="mt-1 text-sm text-slate-500">{helperText}</p>
           </div>
           <button
             type="button"
@@ -139,7 +139,7 @@ function ManagerNotificationModal({
             </span>
             <input
               type="text"
-              value="Personal"
+              value={scopeLabel}
               disabled
               className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-slate-100 px-3 text-sm font-semibold text-slate-500"
             />

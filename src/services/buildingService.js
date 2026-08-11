@@ -23,7 +23,7 @@ const STATIC_BUILDINGS = [
 
 // Function to load buildings for the manager page
 export async function getBuildings() {
-  // Later this can become a Supabase query without changing ManageBuildings.jsx
+  // Later this can become a Supabase query without changing manager pages
   return { buildings: STATIC_BUILDINGS, error: null }
 }
 
@@ -126,6 +126,94 @@ export async function getBuildingActivity({ buildingId, categoryType }) {
     hasActiveFilter,
     error: null,
   }
+}
+
+// Function to load all manager communication activity in one feed
+export async function getCommunicationActivity() {
+  // Load recent documents and notifications across personal and building scopes
+  const [
+    { data: documentRows, error: documentError },
+    { data: notificationRows, error: notificationError },
+  ] = await Promise.all([
+    supabase
+      .from('documents')
+      .select(
+        'id, document_name, document_type, scope, tenant_id, building_id, target_all_buildings, visible_to_tenant, storage_path, file_size, uploaded_at',
+      )
+      .order('uploaded_at', { ascending: false })
+      .limit(10),
+    supabase
+      .from('notifications')
+      .select(
+        'id, title, message, notification_type, scope, tenant_id, building_id, target_all_buildings, visible_to_tenant, created_at',
+      )
+      .order('created_at', { ascending: false })
+      .limit(10),
+  ])
+
+  // Return the first Supabase error if either query fails
+  if (documentError || notificationError) {
+    return {
+      activity: [],
+      error: documentError || notificationError,
+    }
+  }
+
+  // Helper converts database scope columns into a readable UI label
+  const getScopeLabel = (item) => {
+    if (item.scope === 'building' && item.target_all_buildings) {
+      return 'All Buildings'
+    }
+
+    if (item.scope === 'building') {
+      return `Building ${item.building_id || '-'}`
+    }
+
+    return 'Specific Tenant'
+  }
+
+  // Convert document rows into shared activity rows
+  const documentActivity = (documentRows || []).map((document) => ({
+    id: `document-${document.id}`,
+    recordId: document.id,
+    scope: getScopeLabel(document),
+    title: document.document_name,
+    type: document.document_type,
+    createdDate: document.uploaded_at
+      ? new Date(document.uploaded_at).toLocaleDateString()
+      : '-',
+    createdAt: document.uploaded_at,
+    kind: 'Document',
+    raw: document,
+  }))
+
+  // Convert notification rows into shared activity rows
+  const notificationActivity = (notificationRows || []).map((notification) => ({
+    id: `notification-${notification.id}`,
+    recordId: notification.id,
+    scope: getScopeLabel(notification),
+    title: notification.title,
+    type: notification.notification_type,
+    createdDate: notification.created_at
+      ? new Date(notification.created_at).toLocaleDateString()
+      : '-',
+    createdAt: notification.created_at,
+    kind: 'Notification',
+    raw: notification,
+  }))
+
+  // Combine, sort, and keep the newest 10 communication rows
+  const activity = [...documentActivity, ...notificationActivity]
+    .sort((firstItem, secondItem) => {
+      const firstDate = new Date(firstItem.createdAt || 0).getTime()
+      const secondDate = new Date(secondItem.createdAt || 0).getTime()
+
+      return secondDate - firstDate
+    })
+    .slice(0, 10)
+
+  // Return combined communication activity
+  return { activity, error: null }
 }
 
 // Export static list for dropdowns and reusable modal controls

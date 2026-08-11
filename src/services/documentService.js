@@ -363,6 +363,22 @@ export async function changeDocumentVisibility(documentId, visibleToTenant) {
   return { error }
 }
 
+// Function to update document metadata from Communication Center
+export async function updateDocumentMetadata({ documentId, formValues }) {
+  // Managers can edit document display fields without replacing the stored file
+  const { error } = await supabase
+    .from('documents')
+    .update({
+      document_name: formValues.documentName.trim(),
+      document_type: formValues.documentType,
+      visible_to_tenant: formValues.visibleToTenant,
+    })
+    .eq('id', documentId)
+
+  // Return update result
+  return { error }
+}
+
 // Function to replace an existing document file
 export async function replaceDocumentFile({ document, file }) {
   // Create a new unique path inside the same tenant folder

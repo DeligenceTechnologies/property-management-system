@@ -42,6 +42,7 @@ function TenantDetails() {
   // State for loading and saving
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
+  const [isEditingDetails, setIsEditingDetails] = useState(false)
 
   // State for page messages
   const [errorMessage, setErrorMessage] = useState('')
@@ -103,6 +104,11 @@ function TenantDetails() {
 
   // Function to update one form input
   const handleInputChange = (event) => {
+    // Ignore input changes until manager clicks Edit Details
+    if (!isEditingDetails) {
+      return
+    }
+
     // Controlled input update
     setTenantValues({
       ...tenantValues,
@@ -113,6 +119,11 @@ function TenantDetails() {
   // Function to save tenant details
   const handleSubmit = async (event) => {
     event.preventDefault()
+
+    // Do not save while the form is in read-only mode
+    if (!isEditingDetails) {
+      return
+    }
 
     // Reset messages and show saving state
     setErrorMessage('')
@@ -136,7 +147,23 @@ function TenantDetails() {
     setTenant(updatedTenant)
     setTenantValues(updatedTenant)
     setSuccessMessage('Tenant details updated successfully.')
+    setIsEditingDetails(false)
     setIsSaving(false)
+  }
+
+  // Function to unlock tenant details form
+  const handleStartEditing = () => {
+    setErrorMessage('')
+    setSuccessMessage('')
+    setIsEditingDetails(true)
+  }
+
+  // Function to cancel edits and restore last saved tenant data
+  const handleCancelEditing = () => {
+    setTenantValues(tenant)
+    setErrorMessage('')
+    setSuccessMessage('')
+    setIsEditingDetails(false)
   }
 
   // Show loading screen while auth or tenant data is loading
@@ -160,9 +187,12 @@ function TenantDetails() {
         {/* Tenant details form */}
         <TenantDetailsForm
           tenantValues={tenantValues}
+          isEditing={isEditingDetails}
           isSaving={isSaving}
           successMessage={successMessage}
           errorMessage={errorMessage}
+          onStartEditing={handleStartEditing}
+          onCancelEditing={handleCancelEditing}
           onInputChange={handleInputChange}
           onSubmit={handleSubmit}
         />

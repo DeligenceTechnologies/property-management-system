@@ -10,10 +10,10 @@ import { useDispatch } from 'react-redux'
 // Import icons for the shared portal layout
 import {
   BellRing,
-  Building2,
   FileText,
   Home,
   LogOut,
+  MessageSquareText,
   UserRound,
   UsersRound,
 } from 'lucide-react'
@@ -72,9 +72,9 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             icon: UsersRound,
           },
           {
-            label: 'Building',
-            path: '/manager/buildings',
-            icon: Building2,
+            label: 'Communication',
+            path: '/manager/communication',
+            icon: MessageSquareText,
           },
         ]
       : []),

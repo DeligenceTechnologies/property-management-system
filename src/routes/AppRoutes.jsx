@@ -4,7 +4,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 // Import page components for each route
 import Login from '../pages/Login/Login'
 import ManagerDashboard from '../pages/Manager/ManagerDashboard'
-import ManageBuildings from '../pages/Manager/Buildings/ManageBuildings'
+import CommunicationCenter from '../pages/Manager/Communication/CommunicationCenter'
 import ManagerProfile from '../pages/Manager/Profile/ManagerProfile'
 import ManageTenants from '../pages/Manager/Tenants/ManageTenants'
 import TenantDetails from '../pages/Manager/Tenants/TenantDetails'
@@ -36,8 +36,11 @@ function AppRoutes() {
       {/* Manager dashboard route */}
       <Route path="/manager" element={<ManagerDashboard />} />
 
-      {/* Manager building module route */}
-      <Route path="/manager/buildings" element={<ManageBuildings />} />
+      {/* Old manager building route redirects to Communication */}
+      <Route path="/manager/buildings" element={<Navigate to="/manager/communication" replace />} />
+
+      {/* Manager communication center route */}
+      <Route path="/manager/communication" element={<CommunicationCenter />} />
 
       {/* Manager tenant list route */}
       <Route path="/manager/tenants" element={<ManageTenants />} />

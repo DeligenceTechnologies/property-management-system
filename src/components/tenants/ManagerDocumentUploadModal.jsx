@@ -16,6 +16,10 @@ function ManagerDocumentUploadModal({
   formValues,
   selectedFile,
   isUploading,
+  errorMessage = '',
+  title = 'Upload Tenant Document',
+  helperText = 'Tenant and property details come from the selected tenant profile.',
+  scopeLabel = '',
   onClose,
   onFormChange,
   onFileChange,
@@ -56,10 +60,8 @@ function ManagerDocumentUploadModal({
         {/* Modal header */}
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-slate-950">Upload Tenant Document</h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Tenant and property details come from the selected tenant profile.
-            </p>
+            <h2 className="text-2xl font-bold text-slate-950">{title}</h2>
+            <p className="mt-1 text-sm text-slate-500">{helperText}</p>
           </div>
           <button
             type="button"
@@ -70,6 +72,13 @@ function ManagerDocumentUploadModal({
             Close
           </button>
         </div>
+
+        {/* Modal validation or Supabase error */}
+        {errorMessage && (
+          <p className="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">
+            {errorMessage}
+          </p>
+        )}
 
         {/* Upload form */}
         <form className="mt-6 grid gap-4 md:grid-cols-2" onSubmit={onSubmit}>
@@ -102,6 +111,19 @@ function ManagerDocumentUploadModal({
               ))}
             </select>
           </label>
+
+          {/* Read-only scope field appears only when the new Communication page passes it */}
+          {scopeLabel && (
+            <label>
+              <span className="text-sm font-semibold text-slate-700">Document Scope</span>
+              <input
+                type="text"
+                value={scopeLabel}
+                disabled
+                className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-slate-100 px-3 text-sm font-semibold text-slate-500"
+              />
+            </label>
+          )}
 
           {/* File input uploads the actual file to Supabase Storage */}
           <label>

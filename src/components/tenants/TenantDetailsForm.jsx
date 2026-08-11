@@ -1,15 +1,18 @@
 // TenantDetailsForm renders editable tenant details for managers
 function TenantDetailsForm({
   tenantValues,
+  isEditing,
   isSaving,
   successMessage,
   errorMessage,
+  onStartEditing,
+  onCancelEditing,
   onInputChange,
   onSubmit,
 }) {
   // Small helper keeps every input visually consistent
   const inputClass =
-    'mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-violet-500'
+    'mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-violet-500 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500'
 
   // Return tenant details form
   return (
@@ -18,11 +21,26 @@ function TenantDetailsForm({
       className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
     >
       {/* Details form header */}
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-slate-950">Tenant Details</h2>
-        <p className="mt-2 text-sm text-slate-500">
-          Managers can edit tenant contact and property information here.
-        </p>
+      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-950">Tenant Details</h2>
+          <p className="mt-2 text-sm text-slate-500">
+            {isEditing
+              ? 'Edit tenant contact and property information, then save changes.'
+              : 'Details are read-only until you click Edit Details.'}
+          </p>
+        </div>
+
+        {/* Edit button unlocks tenant fields */}
+        {!isEditing && (
+          <button
+            type="button"
+            onClick={onStartEditing}
+            className="h-11 rounded-xl bg-violet-700 px-5 text-sm font-bold text-white shadow-lg shadow-violet-700/20 hover:bg-violet-800"
+          >
+            Edit Details
+          </button>
+        )}
       </div>
 
       {/* Error message */}
@@ -49,6 +67,7 @@ function TenantDetailsForm({
             name="full_name"
             value={tenantValues.full_name || ''}
             onChange={onInputChange}
+            disabled={!isEditing || isSaving}
             className={inputClass}
           />
         </label>
@@ -61,6 +80,7 @@ function TenantDetailsForm({
             name="email"
             value={tenantValues.email || ''}
             onChange={onInputChange}
+            disabled={!isEditing || isSaving}
             className={inputClass}
           />
         </label>
@@ -73,6 +93,7 @@ function TenantDetailsForm({
             name="building_id"
             value={tenantValues.building_id || ''}
             onChange={onInputChange}
+            disabled={!isEditing || isSaving}
             className={inputClass}
           />
         </label>
@@ -85,6 +106,7 @@ function TenantDetailsForm({
             name="floor"
             value={tenantValues.floor || ''}
             onChange={onInputChange}
+            disabled={!isEditing || isSaving}
             className={inputClass}
           />
         </label>
@@ -97,6 +119,7 @@ function TenantDetailsForm({
             name="flat_number"
             value={tenantValues.flat_number || ''}
             onChange={onInputChange}
+            disabled={!isEditing || isSaving}
             className={inputClass}
           />
         </label>
@@ -109,6 +132,7 @@ function TenantDetailsForm({
             name="phone"
             value={tenantValues.phone || ''}
             onChange={onInputChange}
+            disabled={!isEditing || isSaving}
             className={inputClass}
           />
         </label>
@@ -123,6 +147,7 @@ function TenantDetailsForm({
             name="emergency_contact"
             value={tenantValues.emergency_contact || ''}
             onChange={onInputChange}
+            disabled={!isEditing || isSaving}
             className={inputClass}
           />
         </label>
@@ -137,19 +162,33 @@ function TenantDetailsForm({
             name="total_family_members"
             value={tenantValues.total_family_members || ''}
             onChange={onInputChange}
+            disabled={!isEditing || isSaving}
             className={inputClass}
           />
         </label>
       </div>
 
-      {/* Save tenant button */}
-      <button
-        type="submit"
-        disabled={isSaving}
-        className="mt-6 h-12 rounded-xl bg-violet-700 px-6 text-sm font-bold text-white shadow-lg shadow-violet-700/20 hover:bg-violet-800 disabled:bg-violet-300"
-      >
-        {isSaving ? 'Saving...' : 'Save Tenant Details'}
-      </button>
+      {/* Save and cancel buttons appear only while editing */}
+      {isEditing && (
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button
+            type="submit"
+            disabled={isSaving}
+            className="h-12 rounded-xl bg-violet-700 px-6 text-sm font-bold text-white shadow-lg shadow-violet-700/20 hover:bg-violet-800 disabled:bg-violet-300"
+          >
+            {isSaving ? 'Saving...' : 'Save Tenant Details'}
+          </button>
+
+          <button
+            type="button"
+            onClick={onCancelEditing}
+            disabled={isSaving}
+            className="h-12 rounded-xl border border-slate-200 bg-white px-6 text-sm font-bold text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Cancel
+          </button>
+        </div>
+      )}
     </form>
   )
 }

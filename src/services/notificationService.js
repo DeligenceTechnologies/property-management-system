@@ -68,6 +68,24 @@ export async function updateTenantNotification({ notificationId, tenantId, formV
   return { error }
 }
 
+// Function to edit any communication center notification by id
+export async function updateCommunicationNotification({ notificationId, formValues }) {
+  // Communication Center can edit personal or building notification content
+  const { error } = await supabase
+    .from('notifications')
+    .update({
+      title: formValues.title.trim(),
+      message: formValues.message.trim(),
+      notification_type: formValues.notificationType,
+      visible_to_tenant: formValues.visibleToTenant,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', notificationId)
+
+  // Return update result
+  return { error }
+}
+
 // Function to delete a selected tenant notification
 export async function deleteTenantNotification(notificationId) {
   // Delete notification content; notification_reads rows cascade through the database

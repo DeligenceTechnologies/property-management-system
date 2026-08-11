@@ -5,7 +5,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 // Import icons for dashboard cards
-import { ArrowRight, Building2, FileText, FolderOpen } from 'lucide-react'
+import { ArrowRight, FileText, FolderOpen, MessageSquareText } from 'lucide-react'
 
 // Import shared portal layout
 import PortalLayout from '../layout/PortalLayout'
@@ -18,13 +18,13 @@ function DashboardGreeting({ expectedRole }) {
   )
 
   // Decide main shortcut route by role
-  const shortcutPath = expectedRole === 'manager' ? '/manager/buildings' : '/tenant/documents'
+  const shortcutPath = expectedRole === 'manager' ? '/manager/communication' : '/tenant/documents'
 
   // Decide dashboard shortcut text by role
-  const shortcutTitle = expectedRole === 'manager' ? 'Building Module' : 'Documents Module'
+  const shortcutTitle = expectedRole === 'manager' ? 'Communication Center' : 'Documents Module'
 
   // Decide dashboard shortcut icon by role
-  const ShortcutIcon = expectedRole === 'manager' ? Building2 : FolderOpen
+  const ShortcutIcon = expectedRole === 'manager' ? MessageSquareText : FolderOpen
 
   // Use a different accent by role
   const dashboardTheme =
@@ -98,11 +98,11 @@ function DashboardGreeting({ expectedRole }) {
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-slate-950">
-              {expectedRole === 'manager' ? 'Building' : 'Documents'}
+              {expectedRole === 'manager' ? 'Communication' : 'Documents'}
             </h2>
             <p className="mt-1 text-sm text-slate-500">
               {expectedRole === 'manager'
-                ? 'Create building-wide documents and notifications.'
+                ? 'Send documents and notifications by building or tenant.'
                 : 'Upload, search, download, and manage property documents.'}
             </p>
           </div>
@@ -121,12 +121,12 @@ function DashboardGreeting({ expectedRole }) {
               <h3 className="text-lg font-bold text-slate-950">{shortcutTitle}</h3>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
                 {expectedRole === 'manager'
-                  ? 'Open building cards, add building notifications, upload building documents, and review recent activity.'
+                  ? 'Choose all buildings, selected buildings, or selected tenants before sending documents and notifications.'
                   : 'View documents uploaded by you or your manager, upload new documents, and download files.'}
               </p>
               <div className={`mt-4 flex items-center gap-2 text-sm font-bold ${dashboardTheme.link}`}>
-                {expectedRole === 'manager' ? <Building2 size={17} /> : <FileText size={17} />}
-                {expectedRole === 'manager' ? 'Open Building' : 'Open Documents'}
+                {expectedRole === 'manager' ? <MessageSquareText size={17} /> : <FileText size={17} />}
+                {expectedRole === 'manager' ? 'Open Communication' : 'Open Documents'}
               </div>
             </div>
           </div>
