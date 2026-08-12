@@ -23,6 +23,7 @@ function buildProfile(user, profile) {
     building_id: profile.building_id || '',
     floor: profile.floor || '',
     flat_number: profile.flat_number || '',
+    parking_slot_allotted: profile.parking_slot_allotted || '',
 
     // Editable contact details
     phone: profile.phone || '',

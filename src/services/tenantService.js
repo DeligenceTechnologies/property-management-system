@@ -46,7 +46,7 @@ export async function getTenantById(tenantId) {
   const { data, error } = await supabase
     .from('profiles')
     .select(
-      'id, full_name, email, role, building_id, floor, flat_number, phone, emergency_contact, total_family_members',
+      'id, full_name, email, role, building_id, floor, flat_number, parking_slot_allotted, phone, emergency_contact, total_family_members',
     )
     .eq('id', tenantId)
     .eq('role', 'tenant')
@@ -65,6 +65,7 @@ export async function updateTenantByManager(tenantId, updates) {
     building_id: updates.building_id || null,
     floor: updates.floor || null,
     flat_number: updates.flat_number || null,
+    parking_slot_allotted: updates.parking_slot_allotted || null,
     phone: updates.phone || null,
     emergency_contact: updates.emergency_contact || null,
     total_family_members: updates.total_family_members
@@ -79,7 +80,7 @@ export async function updateTenantByManager(tenantId, updates) {
     .eq('id', tenantId)
     .eq('role', 'tenant')
     .select(
-      'id, full_name, email, role, building_id, floor, flat_number, phone, emergency_contact, total_family_members',
+      'id, full_name, email, role, building_id, floor, flat_number, parking_slot_allotted, phone, emergency_contact, total_family_members',
     )
 
   // Stop if no tenant row was updated

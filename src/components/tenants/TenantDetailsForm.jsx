@@ -124,6 +124,21 @@ function TenantDetailsForm({
           />
         </label>
 
+        {/* Parking slot input is managed by manager only */}
+        <label>
+          <span className="text-sm font-semibold text-slate-700">
+            Parking Slot Allotted
+          </span>
+          <input
+            type="text"
+            name="parking_slot_allotted"
+            value={tenantValues.parking_slot_allotted || ''}
+            onChange={onInputChange}
+            disabled={!isEditing || isSaving}
+            className={inputClass}
+          />
+        </label>
+
         {/* Phone number input */}
         <label>
           <span className="text-sm font-semibold text-slate-700">Phone Number</span>

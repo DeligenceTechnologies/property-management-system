@@ -215,6 +215,13 @@ function ProfileForm({ expectedRole }) {
               disabled
             />
             <ProfileInput
+              label="Parking Slot Allotted"
+              name="parking_slot_allotted"
+              value={formValues.parking_slot_allotted}
+              onChange={handleInputChange}
+              disabled
+            />
+            <ProfileInput
               label="Phone Number"
               name="phone"
               value={formValues.phone}

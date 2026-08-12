@@ -3,13 +3,16 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 
 // Import page components for each route
 import Login from '../pages/Login/Login'
+import GuestVerification from '../pages/Guest/GuestVerification'
 import ManagerDashboard from '../pages/Manager/ManagerDashboard'
 import CommunicationCenter from '../pages/Manager/Communication/CommunicationCenter'
+import ManagerGuestInvitations from '../pages/Manager/Guests/ManagerGuestInvitations'
 import ManagerProfile from '../pages/Manager/Profile/ManagerProfile'
 import ManageTenants from '../pages/Manager/Tenants/ManageTenants'
 import TenantDetails from '../pages/Manager/Tenants/TenantDetails'
 import TenantDashboard from '../pages/Tenant/TenantDashboard'
 import TenantDocuments from '../pages/Tenant/Documents/TenantDocuments'
+import TenantGuestEntry from '../pages/Tenant/Guests/TenantGuestEntry'
 import TenantNotifications from '../pages/Tenant/Notifications/TenantNotifications'
 import TenantProfile from '../pages/Tenant/Profile/TenantProfile'
 
@@ -21,6 +24,9 @@ function AppRoutes() {
       {/* Login page route */}
       <Route path="/" element={<Login />} />
 
+      {/* Public guest pass verification route */}
+      <Route path="/guest/verify/:token" element={<GuestVerification />} />
+
       {/* Tenant dashboard route */}
       <Route path="/tenant" element={<TenantDashboard />} />
 
@@ -29,6 +35,9 @@ function AppRoutes() {
 
       {/* Tenant notifications route */}
       <Route path="/tenant/notifications" element={<TenantNotifications />} />
+
+      {/* Tenant guest entry route */}
+      <Route path="/tenant/guests" element={<TenantGuestEntry />} />
 
       {/* Tenant profile route */}
       <Route path="/tenant/profile" element={<TenantProfile />} />
@@ -41,6 +50,9 @@ function AppRoutes() {
 
       {/* Manager communication center route */}
       <Route path="/manager/communication" element={<CommunicationCenter />} />
+
+      {/* Manager guest invitations route */}
+      <Route path="/manager/guests" element={<ManagerGuestInvitations />} />
 
       {/* Manager tenant list route */}
       <Route path="/manager/tenants" element={<ManageTenants />} />

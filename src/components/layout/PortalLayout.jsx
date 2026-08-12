@@ -14,6 +14,8 @@ import {
   Home,
   LogOut,
   MessageSquareText,
+  QrCode,
+  UserPlus,
   UserRound,
   UsersRound,
 } from 'lucide-react'
@@ -76,6 +78,11 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             path: '/manager/communication',
             icon: MessageSquareText,
           },
+          {
+            label: 'Guest Invitations',
+            path: '/manager/guests',
+            icon: UserPlus,
+          },
         ]
       : []),
     ...(role === 'tenant'
@@ -89,6 +96,11 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             label: 'Notifications',
             path: notificationsPath,
             icon: BellRing,
+          },
+          {
+            label: 'Guest Entry',
+            path: '/tenant/guests',
+            icon: QrCode,
           },
         ]
       : []),
