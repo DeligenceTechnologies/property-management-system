@@ -308,18 +308,6 @@ function TenantGuestEntry() {
               onCreateAnother={handleCreateAnother}
             />
           )}
-
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-xl font-bold text-slate-950">QR Security</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-500">
-              The QR code stores only a secure verification link with a random token.
-              It does not store guest names, phone numbers, building, flat, or age.
-            </p>
-            <p className="mt-3 text-sm leading-6 text-slate-500">
-              The QR image can still exist after expiry, but verification returns
-              Upcoming, Active, Expired, or Cancelled based on the saved visit window.
-            </p>
-          </section>
         </div>
       </div>
 
