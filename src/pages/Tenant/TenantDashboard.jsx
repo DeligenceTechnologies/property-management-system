@@ -14,6 +14,7 @@ import {
   Car,
   FileText,
   FolderOpen,
+  Sparkles,
   UserPlus,
   UserRound,
 } from 'lucide-react'
@@ -278,7 +279,7 @@ function TenantDashboard() {
           {/* Quick actions */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-xl font-bold text-slate-950">Quick Actions</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
               <Link
                 to="/tenant/documents"
                 className="rounded-2xl border border-slate-200 p-4 text-center text-sm font-bold text-slate-700 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
@@ -299,6 +300,13 @@ function TenantDashboard() {
               >
                 <UserPlus className="mx-auto mb-2" size={24} />
                 Guest Entry
+              </Link>
+              <Link
+                to="/tenant/amenities"
+                className="rounded-2xl border border-slate-200 p-4 text-center text-sm font-bold text-slate-700 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700"
+              >
+                <Sparkles className="mx-auto mb-2" size={24} />
+                Amenities
               </Link>
               <Link
                 to="/tenant/profile"

@@ -5,11 +5,13 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Login from '../pages/Login/Login'
 import GuestVerification from '../pages/Guest/GuestVerification'
 import ManagerDashboard from '../pages/Manager/ManagerDashboard'
+import ManagerAmenities from '../pages/Manager/Amenities/ManagerAmenities'
 import CommunicationCenter from '../pages/Manager/Communication/CommunicationCenter'
 import ManagerGuestInvitations from '../pages/Manager/Guests/ManagerGuestInvitations'
 import ManagerProfile from '../pages/Manager/Profile/ManagerProfile'
 import ManageTenants from '../pages/Manager/Tenants/ManageTenants'
 import TenantDetails from '../pages/Manager/Tenants/TenantDetails'
+import TenantAmenities from '../pages/Tenant/Amenities/TenantAmenities'
 import TenantDashboard from '../pages/Tenant/TenantDashboard'
 import TenantDocuments from '../pages/Tenant/Documents/TenantDocuments'
 import TenantGuestEntry from '../pages/Tenant/Guests/TenantGuestEntry'
@@ -39,6 +41,9 @@ function AppRoutes() {
       {/* Tenant guest entry route */}
       <Route path="/tenant/guests" element={<TenantGuestEntry />} />
 
+      {/* Tenant amenities route */}
+      <Route path="/tenant/amenities" element={<TenantAmenities />} />
+
       {/* Tenant profile route */}
       <Route path="/tenant/profile" element={<TenantProfile />} />
 
@@ -53,6 +58,9 @@ function AppRoutes() {
 
       {/* Manager guest invitations route */}
       <Route path="/manager/guests" element={<ManagerGuestInvitations />} />
+
+      {/* Manager amenities management route */}
+      <Route path="/manager/amenities" element={<ManagerAmenities />} />
 
       {/* Manager tenant list route */}
       <Route path="/manager/tenants" element={<ManageTenants />} />

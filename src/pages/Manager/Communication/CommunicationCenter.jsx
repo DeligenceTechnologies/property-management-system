@@ -730,11 +730,11 @@ function CommunicationCenter() {
         </div>
 
         {/* Action buttons use the selected communication scope */}
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <button
             type="button"
             onClick={handleOpenNotificationModal}
-            className="flex h-12 items-center justify-center gap-2 rounded-xl bg-violet-700 px-5 text-sm font-bold text-white shadow-lg shadow-violet-700/20 hover:bg-violet-800"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-5 text-sm font-bold text-white shadow-lg shadow-violet-700/20 hover:bg-violet-800 sm:w-auto"
           >
             <BellPlus size={18} />
             Add Notification
@@ -742,7 +742,7 @@ function CommunicationCenter() {
           <button
             type="button"
             onClick={handleOpenDocumentModal}
-            className="flex h-12 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 hover:bg-emerald-700"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 hover:bg-emerald-700 sm:w-auto"
           >
             <Upload size={18} />
             Add Document

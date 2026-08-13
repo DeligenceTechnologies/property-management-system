@@ -32,7 +32,7 @@ function GuestVisitForm({
         <p className="text-sm font-bold uppercase tracking-wide text-emerald-700">
           Guest Access
         </p>
-        <h1 className="mt-2 text-4xl font-bold text-slate-950">Invite a Guest</h1>
+        <h1 className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">Invite a Guest</h1>
         <p className="mt-3 text-sm leading-6 text-slate-500">
           Set a visit window and add guest details. A QR pass is generated once you submit.
         </p>

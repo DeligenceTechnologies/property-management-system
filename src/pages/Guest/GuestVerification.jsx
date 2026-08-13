@@ -58,7 +58,7 @@ function GuestVerification() {
         ) : (
           <>
             <h1
-              className={`mt-3 text-4xl font-bold ${
+              className={`mt-3 text-3xl font-bold sm:text-4xl ${
                 pass?.computed_status === 'Active'
                   ? 'text-emerald-700'
                   : 'text-slate-950'

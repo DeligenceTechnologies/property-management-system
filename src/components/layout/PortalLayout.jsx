@@ -10,11 +10,13 @@ import { useDispatch } from 'react-redux'
 // Import icons for the shared portal layout
 import {
   BellRing,
+  CalendarCheck,
   FileText,
   Home,
   LogOut,
   MessageSquareText,
   QrCode,
+  Sparkles,
   UserPlus,
   UserRound,
   UsersRound,
@@ -83,6 +85,11 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             path: '/manager/guests',
             icon: UserPlus,
           },
+          {
+            label: 'Amenities Management',
+            path: '/manager/amenities',
+            icon: CalendarCheck,
+          },
         ]
       : []),
     ...(role === 'tenant'
@@ -101,6 +108,11 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             label: 'Guest Entry',
             path: '/tenant/guests',
             icon: QrCode,
+          },
+          {
+            label: 'Amenities',
+            path: '/tenant/amenities',
+            icon: Sparkles,
           },
         ]
       : []),
@@ -122,9 +134,9 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
 
   // Return the shared portal shell
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen w-full overflow-x-hidden bg-slate-50">
       {/* Left sidebar starts */}
-      <aside className="hidden w-64 border-r border-slate-200 bg-white p-5 lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white p-5 lg:block">
         {/* Product and role block */}
         <div className={`rounded-2xl p-4 text-white shadow-lg ${roleTheme.panel}`}>
           <p className="text-sm font-semibold uppercase tracking-wide opacity-80">
@@ -162,10 +174,10 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
       </aside>
 
       {/* Right content area starts */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-hidden">
         {/* Shared header starts */}
         <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             {/* Page title */}
             <div className="min-w-0">
               <p className={`text-sm font-semibold uppercase tracking-wide ${roleTheme.eyebrow}`}>
@@ -178,8 +190,8 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             </div>
 
             {/* Header user area */}
-            <div className="flex shrink-0 items-center gap-3">
-              <div className="relative">
+            <div className="flex min-w-0 shrink-0 items-center gap-3">
+              <div className="relative min-w-0">
                 {/* Profile dropdown button */}
                 <button
                   type="button"
@@ -189,8 +201,10 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
                   <div className={`flex h-9 w-9 items-center justify-center rounded-full ${roleTheme.avatar}`}>
                     <UserRound size={18} />
                   </div>
-                  <div className="text-left">
-                    <p className="text-sm font-bold text-slate-900">{userName || 'User'}</p>
+                  <div className="min-w-0 text-left">
+                    <p className="max-w-38 truncate text-sm font-bold text-slate-900 sm:max-w-48">
+                      {userName || 'User'}
+                    </p>
                     <p className="text-xs font-semibold capitalize text-slate-500">{role}</p>
                   </div>
                 </button>
@@ -221,7 +235,9 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
         </header>
 
         {/* Main page content starts */}
-        <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8">{children}</main>
+        <main className="min-w-0 flex-1 overflow-x-hidden p-3 pb-24 sm:p-6 sm:pb-24 lg:p-8">
+          {children}
+        </main>
       </div>
 
       {/* Mobile navigation appears when desktop sidebar is hidden */}
@@ -244,7 +260,7 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
                 }
               >
                 <LinkIcon size={18} />
-                <span className="whitespace-nowrap">{link.label}</span>
+                <span className="max-w-20 truncate whitespace-nowrap">{link.label}</span>
               </NavLink>
             )
           })}

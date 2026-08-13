@@ -94,15 +94,15 @@ function LoginForm() {
             Email Address
           </label>
 
-          <div className="mt-3 flex h-14 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 shadow-sm focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100">
-            <Mail size={20} className="text-slate-500" />
+          <div className="mt-3 flex h-14 min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 shadow-sm focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100">
+            <Mail size={20} className="shrink-0 text-slate-500" />
             <input
               id="email"
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Enter your email"
-              className="h-full flex-1 border-0 bg-transparent text-base text-slate-900 outline-none placeholder:text-slate-400"
+              className="h-full min-w-0 flex-1 border-0 bg-transparent text-base text-slate-900 outline-none placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -113,20 +113,20 @@ function LoginForm() {
             Password
           </label>
 
-          <div className="mt-3 flex h-14 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 shadow-sm focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100">
-            <LockKeyhole size={20} className="text-slate-500" />
+          <div className="mt-3 flex h-14 min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 shadow-sm focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-100">
+            <LockKeyhole size={20} className="shrink-0 text-slate-500" />
             <input
               id="password"
               type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Enter your password"
-              className="h-full flex-1 border-0 bg-transparent text-base text-slate-900 outline-none placeholder:text-slate-400"
+              className="h-full min-w-0 flex-1 border-0 bg-transparent text-base text-slate-900 outline-none placeholder:text-slate-400"
             />
             <button
               type="button"
               onClick={() => setShowPassword((currentValue) => !currentValue)}
-              className="text-slate-500 hover:text-emerald-600"
+              className="shrink-0 text-slate-500 hover:text-emerald-600"
             >
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
