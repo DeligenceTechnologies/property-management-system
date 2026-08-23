@@ -11,12 +11,13 @@ import { useSelector } from 'react-redux'
 import { Plus } from 'lucide-react'
 
 // Import shared layout and tenant components
+import AddTenantModal from '../../../components/tenants/AddTenantModal'
 import PortalLayout from '../../../components/layout/PortalLayout'
 import TenantFilters from '../../../components/tenants/TenantFilters'
 import TenantTable from '../../../components/tenants/TenantTable'
 
 // Import tenant service functions
-import { getTenants, TENANTS_PAGE_SIZE } from '../../../services/tenantService'
+import { getTenants, inviteTenant, TENANTS_PAGE_SIZE } from '../../../services/tenantService'
 
 // ManageTenants page starts here
 function ManageTenants() {
@@ -49,8 +50,11 @@ function ManageTenants() {
 
   // State for loading and messages
   const [isLoading, setIsLoading] = useState(true)
+  const [isAddTenantModalOpen, setIsAddTenantModalOpen] = useState(false)
+  const [isInvitingTenant, setIsInvitingTenant] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
-  const [placeholderMessage, setPlaceholderMessage] = useState('')
+  const [inviteErrorMessage, setInviteErrorMessage] = useState('')
+  const [successMessage, setSuccessMessage] = useState('')
 
   // Calculate total pages for pagination controls
   const totalPages = Math.max(1, Math.ceil(totalCount / TENANTS_PAGE_SIZE))
@@ -139,6 +143,36 @@ function ManageTenants() {
     await loadTenants(filters, nextPage)
   }
 
+  // Function to create and invite a tenant through the secure Edge Function
+  const handleInviteTenant = async (tenantData) => {
+    // Reset messages before sending the form
+    setInviteErrorMessage('')
+    setSuccessMessage('')
+    setIsInvitingTenant(true)
+
+    // tenantService calls Supabase Edge Function, not Admin API directly from React
+    const { result, error } = await inviteTenant(tenantData)
+
+    // Show a clean message if the Edge Function rejects the request
+    if (error) {
+      setInviteErrorMessage(error.message)
+      setIsInvitingTenant(false)
+      return false
+    }
+
+    // Refresh tenant list so the new tenant appears immediately
+    await loadTenants(filters, page)
+
+    // Close modal and show success on the page
+    setIsAddTenantModalOpen(false)
+    setSuccessMessage(
+      result?.message ||
+        `Tenant created successfully. Invitation email sent to ${tenantData.email}.`,
+    )
+    setIsInvitingTenant(false)
+    return true
+  }
+
   // Show loading page while auth or tenant data is loading
   if (authLoading || isLoading) {
     return (
@@ -168,10 +202,14 @@ function ManageTenants() {
           </p>
         </div>
 
-        {/* Placeholder add tenant button for next phase */}
+        {/* Add tenant opens a secure invitation modal */}
         <button
           type="button"
-          onClick={() => setPlaceholderMessage('Add Tenant will be available in the next phase.')}
+          onClick={() => {
+            setInviteErrorMessage('')
+            setSuccessMessage('')
+            setIsAddTenantModalOpen(true)
+          }}
           className="flex h-12 items-center justify-center gap-2 rounded-xl bg-violet-700 px-5 text-sm font-bold text-white shadow-lg shadow-violet-700/20 hover:bg-violet-800"
         >
           <Plus size={18} />
@@ -186,10 +224,10 @@ function ManageTenants() {
         </p>
       )}
 
-      {/* Placeholder message */}
-      {placeholderMessage && (
-        <p className="mt-5 rounded-xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-700">
-          {placeholderMessage}
+      {/* Success message */}
+      {successMessage && (
+        <p className="mt-5 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
+          {successMessage}
         </p>
       )}
 
@@ -227,6 +265,20 @@ function ManageTenants() {
           </button>
         </div>
       </div>
+
+      {/* Add Tenant modal */}
+      <AddTenantModal
+        isOpen={isAddTenantModalOpen}
+        isSubmitting={isInvitingTenant}
+        errorMessage={inviteErrorMessage}
+        onClose={() => {
+          if (!isInvitingTenant) {
+            setIsAddTenantModalOpen(false)
+            setInviteErrorMessage('')
+          }
+        }}
+        onSubmit={handleInviteTenant}
+      />
     </PortalLayout>
   )
 }

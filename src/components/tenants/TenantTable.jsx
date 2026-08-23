@@ -19,12 +19,13 @@ function TenantTable({ tenants }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[700px] text-left">
+        <table className="w-full min-w-[780px] text-left">
           <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <th className="px-4 py-3">Tenant Name</th>
               <th className="px-4 py-3">Building ID</th>
               <th className="px-4 py-3">Flat Number</th>
+              <th className="px-4 py-3">Account Status</th>
             </tr>
           </thead>
           <tbody>

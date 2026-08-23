@@ -1,5 +1,5 @@
-// Import useState for the small profile menu
-import { useState } from 'react'
+// Import React hooks for the small profile menu
+import { useEffect, useRef, useState } from 'react'
 
 // Import NavLink to show active sidebar navigation links
 import { NavLink, useNavigate } from 'react-router-dom'
@@ -11,6 +11,7 @@ import { useDispatch } from 'react-redux'
 import {
   BellRing,
   CalendarCheck,
+  CreditCard,
   FileText,
   Home,
   LogOut,
@@ -35,6 +36,9 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
 
   // State for opening and closing the profile dropdown
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
+
+  // Ref stores the profile menu area so we can detect outside clicks
+  const profileMenuRef = useRef(null)
 
   // Decide dashboard route by role
   const dashboardPath = role === 'manager' ? '/manager' : '/tenant'
@@ -90,6 +94,11 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             path: '/manager/amenities',
             icon: CalendarCheck,
           },
+          {
+            label: 'Payments',
+            path: '/manager/payments',
+            icon: CreditCard,
+          },
         ]
       : []),
     ...(role === 'tenant'
@@ -114,6 +123,11 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             path: '/tenant/amenities',
             icon: Sparkles,
           },
+          {
+            label: 'Payments',
+            path: '/tenant/payments',
+            icon: CreditCard,
+          },
         ]
       : []),
     {
@@ -131,6 +145,35 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
     // Send user back to the login page
     navigate('/')
   }
+
+  // Close the profile dropdown when the user clicks outside it
+  useEffect(() => {
+    // Function runs every time the document is clicked
+    const handleOutsideClick = (event) => {
+      // Do nothing if the dropdown is already closed
+      if (!isProfileMenuOpen) {
+        return
+      }
+
+      // Do nothing when the click is inside the profile menu area
+      if (profileMenuRef.current?.contains(event.target)) {
+        return
+      }
+
+      // Close the dropdown when the click is outside
+      setIsProfileMenuOpen(false)
+    }
+
+    // Listen for mouse clicks and touch taps
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('touchstart', handleOutsideClick)
+
+    // Cleanup removes listeners when component updates or unmounts
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('touchstart', handleOutsideClick)
+    }
+  }, [isProfileMenuOpen])
 
   // Return the shared portal shell
   return (
@@ -191,7 +234,7 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
 
             {/* Header user area */}
             <div className="flex min-w-0 shrink-0 items-center gap-3">
-              <div className="relative min-w-0">
+              <div ref={profileMenuRef} className="relative min-w-0">
                 {/* Profile dropdown button */}
                 <button
                   type="button"

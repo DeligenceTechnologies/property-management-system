@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom'
 
 // TenantRow renders one tenant table row
 function TenantRow({ tenant }) {
+  // Account status helps managers know whether an invited tenant has activated later
+  const accountStatus = tenant.account_status || 'active'
+
   // Return one table row
   return (
     <tr className="border-b border-slate-100 last:border-0 hover:bg-violet-50/40">
@@ -21,6 +24,13 @@ function TenantRow({ tenant }) {
 
       {/* Flat number column */}
       <td className="px-4 py-4 text-sm text-slate-600">{tenant.flat_number || '-'}</td>
+
+      {/* Account status column */}
+      <td className="px-4 py-4">
+        <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold capitalize text-violet-700">
+          {accountStatus}
+        </span>
+      </td>
     </tr>
   )
 }

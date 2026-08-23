@@ -12,6 +12,7 @@ import PortalLayout from '../../../components/layout/PortalLayout'
 import TenantNotificationSection from '../../../components/notifications/TenantNotificationSection'
 import TenantDetailsForm from '../../../components/tenants/TenantDetailsForm'
 import TenantDocumentsSection from '../../../components/tenants/TenantDocumentsSection'
+import TenantPaymentsSection from '../../../components/tenants/TenantPaymentsSection'
 
 // Import tenant service functions
 import { getTenantById, updateTenantByManager } from '../../../services/tenantService'
@@ -196,6 +197,11 @@ function TenantDetails() {
           onInputChange={handleInputChange}
           onSubmit={handleSubmit}
         />
+
+        {/* Selected tenant payments */}
+        {tenant && (
+          <TenantPaymentsSection tenant={tenant} currentProfile={currentProfile} />
+        )}
 
         {/* Selected tenant documents */}
         {tenant && (

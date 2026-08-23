@@ -3,12 +3,14 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 
 // Import page components for each route
 import Login from '../pages/Login/Login'
+import SetPassword from '../pages/Auth/SetPassword'
 import GuestVerification from '../pages/Guest/GuestVerification'
 import ManagerDashboard from '../pages/Manager/ManagerDashboard'
 import ManagerAmenities from '../pages/Manager/Amenities/ManagerAmenities'
 import CommunicationCenter from '../pages/Manager/Communication/CommunicationCenter'
 import ManagerGuestInvitations from '../pages/Manager/Guests/ManagerGuestInvitations'
 import ManagerProfile from '../pages/Manager/Profile/ManagerProfile'
+import ManagerPayments from '../pages/Manager/Payments/ManagerPayments'
 import ManageTenants from '../pages/Manager/Tenants/ManageTenants'
 import TenantDetails from '../pages/Manager/Tenants/TenantDetails'
 import TenantAmenities from '../pages/Tenant/Amenities/TenantAmenities'
@@ -16,6 +18,7 @@ import TenantDashboard from '../pages/Tenant/TenantDashboard'
 import TenantDocuments from '../pages/Tenant/Documents/TenantDocuments'
 import TenantGuestEntry from '../pages/Tenant/Guests/TenantGuestEntry'
 import TenantNotifications from '../pages/Tenant/Notifications/TenantNotifications'
+import TenantPayments from '../pages/Tenant/Payments/TenantPayments'
 import TenantProfile from '../pages/Tenant/Profile/TenantProfile'
 
 // AppRoutes component starts here
@@ -25,6 +28,9 @@ function AppRoutes() {
     <Routes>
       {/* Login page route */}
       <Route path="/" element={<Login />} />
+
+      {/* Supabase invitation password setup route */}
+      <Route path="/set-password" element={<SetPassword />} />
 
       {/* Public guest pass verification route */}
       <Route path="/guest/verify/:token" element={<GuestVerification />} />
@@ -44,6 +50,9 @@ function AppRoutes() {
       {/* Tenant amenities route */}
       <Route path="/tenant/amenities" element={<TenantAmenities />} />
 
+      {/* Tenant rent and payments route */}
+      <Route path="/tenant/payments" element={<TenantPayments />} />
+
       {/* Tenant profile route */}
       <Route path="/tenant/profile" element={<TenantProfile />} />
 
@@ -61,6 +70,9 @@ function AppRoutes() {
 
       {/* Manager amenities management route */}
       <Route path="/manager/amenities" element={<ManagerAmenities />} />
+
+      {/* Manager rent and payments management route */}
+      <Route path="/manager/payments" element={<ManagerPayments />} />
 
       {/* Manager tenant list route */}
       <Route path="/manager/tenants" element={<ManageTenants />} />

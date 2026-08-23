@@ -12,6 +12,7 @@ import {
   BellRing,
   Building2,
   Car,
+  CreditCard,
   FileText,
   FolderOpen,
   Sparkles,
@@ -25,6 +26,11 @@ import PortalLayout from '../../components/layout/PortalLayout'
 // Import existing services for documents and notifications
 import { getVisibleDocumentsForCurrentTenant } from '../../services/documentService'
 import { getVisibleNotificationsForCurrentTenant } from '../../services/notificationService'
+import {
+  formatCurrency,
+  getPaymentDueDisplayStatus,
+  getTenantPaymentDues,
+} from '../../services/paymentService'
 
 // Small helper formats dates in a beginner-friendly way
 function formatDate(dateValue) {
@@ -66,6 +72,7 @@ function TenantDashboard() {
   // State for dashboard documents and notifications
   const [documents, setDocuments] = useState([])
   const [notifications, setNotifications] = useState([])
+  const [paymentDues, setPaymentDues] = useState([])
 
   // State for dashboard loading and errors
   const [isDashboardLoading, setIsDashboardLoading] = useState(true)
@@ -84,23 +91,26 @@ function TenantDashboard() {
       setIsDashboardLoading(true)
 
       // Load existing modules in parallel
-      const [documentResult, notificationResult] = await Promise.all([
+      const [documentResult, notificationResult, paymentResult] = await Promise.all([
         getVisibleDocumentsForCurrentTenant(profile),
         getVisibleNotificationsForCurrentTenant(profile),
+        getTenantPaymentDues(),
       ])
 
       // Show first error if any service fails
-      if (documentResult.error || notificationResult.error) {
+      if (documentResult.error || notificationResult.error || paymentResult.error) {
         setErrorMessage(
           documentResult.error?.message ||
             notificationResult.error?.message ||
-            'Failed to load dashboard data.',
+            paymentResult.error?.message ||
+                  'Failed to load dashboard data.',
         )
       }
 
       // Save rows locally
       setDocuments(documentResult.documents || [])
       setNotifications(notificationResult.notifications || [])
+      setPaymentDues(paymentResult.paymentDues || [])
       setIsDashboardLoading(false)
     }
 
@@ -124,6 +134,15 @@ function TenantDashboard() {
   const buildingDocumentsCount = useMemo(
     () => documents.filter((document) => document.scope === 'building').length,
     [documents],
+  )
+
+  // Calculate unpaid payment amount for the dashboard card
+  const totalPaymentDue = useMemo(
+    () =>
+      paymentDues
+        .filter((due) => due.status !== 'paid' && due.status !== 'cancelled')
+        .reduce((total, due) => total + Number(due.amount || 0), 0),
+    [paymentDues],
   )
 
   // Keep dashboard lists short
@@ -185,17 +204,17 @@ function TenantDashboard() {
       {/* Loading message for dashboard data */}
       {isDashboardLoading && (
         <p className="mt-5 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-600 shadow-sm">
-          Loading documents and notifications...
+          Loading your dashboard data...
         </p>
       )}
 
       {/* Top summary cards */}
-      <section className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <SummaryCard
-          icon={FolderOpen}
-          label="Total Documents"
-          value={documents.length}
-          helper={`${personalDocumentsCount} personal, ${buildingDocumentsCount} building`}
+          icon={CreditCard}
+          label="Amount Due"
+          value={formatCurrency(totalPaymentDue)}
+          helper="Rent and property charges"
           colorClass="bg-emerald-50 text-emerald-700"
         />
         <SummaryCard
@@ -203,14 +222,14 @@ function TenantDashboard() {
           label="Unread Notifications"
           value={unreadNotificationsCount}
           helper="Updates from manager and building"
-          colorClass="bg-sky-50 text-sky-700"
+          colorClass="bg-violet-50 text-violet-700"
         />
         <SummaryCard
-          icon={Building2}
-          label="Building / Flat"
-          value={`${profile.building_id || '-'} / ${profile.flat_number || '-'}`}
-          helper={profile.floor ? `Floor ${profile.floor}` : 'Property details'}
-          colorClass="bg-violet-50 text-violet-700"
+          icon={FolderOpen}
+          label="Documents"
+          value={documents.length}
+          helper={`${personalDocumentsCount} personal, ${buildingDocumentsCount} building`}
+          colorClass="bg-teal-50 text-teal-700"
         />
         <SummaryCard
           icon={Car}
@@ -225,6 +244,69 @@ function TenantDashboard() {
       <section className="mt-6 grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
         {/* Left column */}
         <div className="space-y-6">
+          {/* Payment dues */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-xl font-bold text-slate-950">Payment Dues</h2>
+                <p className="mt-1 text-sm text-slate-500">
+                  Current rent and property charges assigned to you.
+                </p>
+              </div>
+              <Link
+                to="/tenant/payments"
+                className="inline-flex items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-800"
+              >
+                View Payments
+              </Link>
+            </div>
+
+            <div className="mt-5 space-y-3">
+              {paymentDues.filter((due) => due.status !== 'paid' && due.status !== 'cancelled').length === 0 && (
+                <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-sm font-semibold text-slate-500">
+                  No unpaid dues right now.
+                </p>
+              )}
+
+              {paymentDues
+                .filter((due) => due.status !== 'paid' && due.status !== 'cancelled')
+                .slice(0, 3)
+                .map((due) => {
+                  // Calculate display status from due date and saved status
+                  const dueStatus = getPaymentDueDisplayStatus(due)
+
+                  // Return one due row
+                  return (
+                    <div
+                      key={due.id}
+                      className="flex flex-col gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div>
+                        <p className="font-bold text-slate-950">{due.category}</p>
+                        <p className="mt-1 text-sm text-slate-500">
+                          Due {formatDate(due.due_date)}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${
+                            dueStatus === 'overdue'
+                              ? 'bg-red-50 text-red-700'
+                              : 'bg-amber-50 text-amber-700'
+                          }`}
+                        >
+                          {dueStatus}
+                        </span>
+                        <span className="text-lg font-bold text-slate-950">
+                          {formatCurrency(due.amount)}
+                        </span>
+                      </div>
+                    </div>
+                  )
+                })}
+            </div>
+          </div>
+
           {/* Recent documents */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between gap-4">
@@ -279,7 +361,14 @@ function TenantDashboard() {
           {/* Quick actions */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-xl font-bold text-slate-950">Quick Actions</h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <Link
+                to="/tenant/payments"
+                className="rounded-2xl border border-slate-200 p-4 text-center text-sm font-bold text-slate-700 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+              >
+                <CreditCard className="mx-auto mb-2" size={24} />
+                Payments
+              </Link>
               <Link
                 to="/tenant/documents"
                 className="rounded-2xl border border-slate-200 p-4 text-center text-sm font-bold text-slate-700 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
@@ -369,7 +458,10 @@ function TenantDashboard() {
 
           {/* Property and parking details */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-xl font-bold text-slate-950">My Property</h2>
+            <div className="flex items-center gap-3">
+              <Building2 className="text-emerald-700" size={22} />
+              <h2 className="text-xl font-bold text-slate-950">My Property</h2>
+            </div>
             <div className="mt-5 grid gap-3">
               <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
                 <span className="text-sm font-semibold text-slate-500">Building</span>

@@ -9,7 +9,7 @@ export async function getTenants({ filters, page, pageSize = TENANTS_PAGE_SIZE }
   // Start a profiles query and ask Supabase for the total count
   let query = supabase
     .from('profiles')
-    .select('id, full_name, building_id, flat_number', { count: 'exact' })
+    .select('id, full_name, building_id, flat_number, account_status', { count: 'exact' })
     .eq('role', 'tenant')
 
   // Filter by tenant name when manager types a name
@@ -38,6 +38,18 @@ export async function getTenants({ filters, page, pageSize = TENANTS_PAGE_SIZE }
 
   // Return a consistent shape for the page component
   return { tenants: data || [], count: count || 0, error }
+}
+
+// Function to call the secure Supabase Edge Function that invites a tenant
+export async function inviteTenant(tenantData) {
+  // React is allowed to use the public anon client, but never the service_role key.
+  // The Edge Function receives the logged-in manager session and does admin work safely.
+  const { data, error } = await supabase.functions.invoke('invite-tenant', {
+    body: tenantData,
+  })
+
+  // Return a consistent shape to the page
+  return { result: data, error }
 }
 
 // Function to load one tenant profile by route id
