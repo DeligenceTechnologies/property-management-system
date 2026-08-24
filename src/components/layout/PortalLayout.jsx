@@ -18,9 +18,11 @@ import {
   MessageSquareText,
   QrCode,
   Sparkles,
+  Siren,
   UserPlus,
   UserRound,
   UsersRound,
+  Wrench,
 } from 'lucide-react'
 
 // Import logout action that clears Supabase session and Redux state
@@ -95,6 +97,11 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             icon: CalendarCheck,
           },
           {
+            label: 'Complaints',
+            path: '/manager/complaints',
+            icon: Siren,
+          },
+          {
             label: 'Payments',
             path: '/manager/payments',
             icon: CreditCard,
@@ -122,6 +129,11 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             label: 'Amenities',
             path: '/tenant/amenities',
             icon: Sparkles,
+          },
+          {
+            label: 'Maintenance',
+            path: '/tenant/maintenance',
+            icon: Wrench,
           },
           {
             label: 'Payments',

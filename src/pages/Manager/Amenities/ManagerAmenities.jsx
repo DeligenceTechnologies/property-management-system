@@ -13,6 +13,9 @@ import ManagerBookingTable from '../../../components/amenities/ManagerBookingTab
 import ManagerMembershipTable from '../../../components/amenities/ManagerMembershipTable'
 import PortalLayout from '../../../components/layout/PortalLayout'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import manager service functions
 import {
   approveAmenityBooking,
@@ -57,9 +60,12 @@ function ManagerAmenities() {
   const [declineReason, setDeclineReason] = useState('')
 
   // Load all manager amenity data
-  const loadManagerAmenityData = async () => {
+  const loadManagerAmenityData = async (showLoading = false) => {
     setErrorMessage('')
-    setIsPageLoading(true)
+
+    if (showLoading) {
+      setIsPageLoading(true)
+    }
 
     const [bookingResult, membershipResult, tenantResult] = await Promise.all([
       getManagerAmenityBookings(),
@@ -88,8 +94,13 @@ function ManagerAmenities() {
       return
     }
 
-    Promise.resolve().then(loadManagerAmenityData)
+    Promise.resolve().then(() => loadManagerAmenityData(true))
   }, [loading, profile, sessionChecked])
+
+  // Refresh manager amenity requests every 12 seconds without browser reload
+  usePolling(() => loadManagerAmenityData(false), {
+    enabled: sessionChecked && isAuthenticated && profile?.role === 'manager',
+  })
 
   // Build quick lookup by tenant id
   const tenantsById = useMemo(() => {

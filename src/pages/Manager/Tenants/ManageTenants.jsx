@@ -16,6 +16,9 @@ import PortalLayout from '../../../components/layout/PortalLayout'
 import TenantFilters from '../../../components/tenants/TenantFilters'
 import TenantTable from '../../../components/tenants/TenantTable'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import tenant service functions
 import { getTenants, inviteTenant, TENANTS_PAGE_SIZE } from '../../../services/tenantService'
 
@@ -108,6 +111,11 @@ function ManageTenants() {
     setupTenants()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, currentProfile, isAuthenticated, navigate, sessionChecked])
+
+  // Refresh tenant list every 12 seconds without browser reload
+  usePolling(() => loadTenants(filters, page), {
+    enabled: sessionChecked && isAuthenticated && currentProfile?.role === 'manager',
+  })
 
   // Function to update filters and reset back to first page
   const handleFilterChange = async (nextFilters) => {

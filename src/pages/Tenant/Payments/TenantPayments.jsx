@@ -13,6 +13,9 @@ import { ArrowRight, CheckCircle2, CreditCard, ReceiptText, WalletCards } from '
 // Import the shared tenant portal layout
 import PortalLayout from '../../../components/layout/PortalLayout'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import payment service functions
 import {
   createPaymentCheckoutSession,
@@ -63,6 +66,42 @@ function TenantPayments() {
   const [payingDueId, setPayingDueId] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
 
+  // Load tenant payment dues and payment history from Supabase
+  const loadPaymentsPage = async (showLoading = false) => {
+    // Stop if tenant profile is not ready
+    if (!profile || profile.role !== 'tenant') {
+      return
+    }
+
+    // Clear old loading errors before fetching fresh rows
+    setErrorMessage('')
+
+    // Only show the loading message on the first page load
+    if (showLoading) {
+      setIsLoading(true)
+    }
+
+    // Load dues and history together
+    const [duesResult, paymentsResult] = await Promise.all([
+      getTenantPaymentDues(),
+      getTenantPayments(),
+    ])
+
+    // Show the first available error
+    if (duesResult.error || paymentsResult.error) {
+      setErrorMessage(
+        duesResult.error?.message ||
+          paymentsResult.error?.message ||
+          'Failed to load payment data.',
+      )
+    }
+
+    // Save rows to local state
+    setPaymentDues(duesResult.paymentDues || [])
+    setPayments(paymentsResult.payments || [])
+    setIsLoading(false)
+  }
+
   // Load dues and payments after tenant auth is ready
   useEffect(() => {
     // Wait until Redux has checked the Supabase session
@@ -70,35 +109,15 @@ function TenantPayments() {
       return
     }
 
-    // Async loader keeps Supabase calls grouped in one place
-    const loadPaymentsPage = async () => {
-      setErrorMessage('')
-      setIsLoading(true)
-
-      // Load dues and history together
-      const [duesResult, paymentsResult] = await Promise.all([
-        getTenantPaymentDues(),
-        getTenantPayments(),
-      ])
-
-      // Show the first available error
-      if (duesResult.error || paymentsResult.error) {
-        setErrorMessage(
-          duesResult.error?.message ||
-            paymentsResult.error?.message ||
-            'Failed to load payment data.',
-        )
-      }
-
-      // Save rows to local state
-      setPaymentDues(duesResult.paymentDues || [])
-      setPayments(paymentsResult.payments || [])
-      setIsLoading(false)
-    }
-
     // Call the loader
-    loadPaymentsPage()
+    loadPaymentsPage(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, profile, sessionChecked])
+
+  // Refresh tenant payment data every 12 seconds without refreshing the browser
+  usePolling(() => loadPaymentsPage(false), {
+    enabled: sessionChecked && isAuthenticated && profile?.role === 'tenant',
+  })
 
   // Calculate the visible unpaid dues
   const unpaidDues = useMemo(

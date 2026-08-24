@@ -10,6 +10,9 @@ import { useSelector } from 'react-redux'
 // Import shared portal layout
 import PortalLayout from '../../../components/layout/PortalLayout'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import guest components
 import GuestHistory from '../../../components/guests/GuestHistory'
 import GuestPassCard from '../../../components/guests/GuestPassCard'
@@ -94,6 +97,11 @@ function TenantGuestEntry() {
     // Defer the async state updates outside the synchronous effect body
     Promise.resolve().then(loadVisits)
   }, [loading, profile, sessionChecked])
+
+  // Refresh tenant guest visit history every 12 seconds without browser reload
+  usePolling(loadVisits, {
+    enabled: sessionChecked && isAuthenticated && profile?.role === 'tenant',
+  })
 
   // Synchronize number of guests with guest objects
   const syncGuestsToCount = (nextCount) => {

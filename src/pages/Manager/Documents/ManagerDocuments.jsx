@@ -17,6 +17,9 @@ import DocumentUploadModal from '../../../components/documents/DocumentUploadMod
 import DocumentsLayout from '../../../components/documents/DocumentsLayout'
 import SearchBar from '../../../components/documents/SearchBar'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import document service functions
 import {
   deleteDocument,
@@ -139,6 +142,11 @@ function ManagerDocuments() {
     setupPage()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, currentProfile, currentUser, isAuthenticated, navigate, sessionChecked])
+
+  // Refresh manager documents every 12 seconds without browser reload
+  usePolling(() => loadDocuments(filters), {
+    enabled: sessionChecked && isAuthenticated && currentProfile?.role === 'manager',
+  })
 
   // Function to update filters and reload documents
   const handleFilterChange = async (nextFilters) => {

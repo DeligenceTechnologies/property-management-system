@@ -8,6 +8,9 @@ import { Plus } from 'lucide-react'
 import ManagerNotificationModal from './ManagerNotificationModal'
 import NotificationTable from './NotificationTable'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../hooks/usePolling'
+
 // Import notification service functions
 import {
   createTenantNotification,
@@ -85,6 +88,11 @@ function TenantNotificationSection({ tenant, currentUser }) {
     setupNotifications()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tenant.id])
+
+  // Refresh selected tenant notifications every 12 seconds without browser reload
+  usePolling(loadNotifications, {
+    enabled: Boolean(tenant?.id),
+  })
 
   // Function to validate notification form before saving
   const validateForm = () => {

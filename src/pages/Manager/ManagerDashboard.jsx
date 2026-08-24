@@ -22,6 +22,9 @@ import {
 // Import shared manager layout
 import PortalLayout from '../../components/layout/PortalLayout'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../hooks/usePolling'
+
 // Import existing service functions used by manager modules
 import { getManagerAmenityBookings, getManagerMembershipRequests } from '../../services/amenityService'
 import { getCommunicationActivity } from '../../services/buildingService'
@@ -110,6 +113,73 @@ function ManagerDashboard() {
   const [isDashboardLoading, setIsDashboardLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
 
+  // Load manager dashboard data from Supabase
+  const loadDashboardData = async (showLoading = false) => {
+    // Stop if manager profile is not ready
+    if (!currentProfile || currentProfile.role !== 'manager') {
+      return
+    }
+
+    // Clear old load errors
+    setErrorMessage('')
+
+    // Only show dashboard loading on first load
+    if (showLoading) {
+      setIsDashboardLoading(true)
+    }
+
+    // Load existing manager modules in parallel
+    const [
+      tenantResult,
+      communicationResult,
+      guestResult,
+      bookingResult,
+      membershipResult,
+      dueResult,
+      paymentResult,
+    ] = await Promise.all([
+      getTenantProfiles(),
+      getCommunicationActivity(),
+      getManagerGuestVisits(),
+      getManagerAmenityBookings(),
+      getManagerMembershipRequests(),
+      getManagerPaymentDues(),
+      getManagerPayments(),
+    ])
+
+    // Show the first error if any service fails
+    if (
+      tenantResult.error ||
+      communicationResult.error ||
+      guestResult.error ||
+      bookingResult.error ||
+      membershipResult.error ||
+      dueResult.error ||
+      paymentResult.error
+    ) {
+      setErrorMessage(
+        tenantResult.error?.message ||
+          communicationResult.error?.message ||
+          guestResult.error?.message ||
+          bookingResult.error?.message ||
+          membershipResult.error?.message ||
+          dueResult.error?.message ||
+          paymentResult.error?.message ||
+          'Failed to load manager dashboard.',
+      )
+    }
+
+    // Save rows into local state
+    setTenants(tenantResult.tenants || [])
+    setCommunicationActivity(communicationResult.activity || [])
+    setGuestVisits(guestResult.visits || [])
+    setAmenityBookings(bookingResult.bookings || [])
+    setMemberships(membershipResult.memberships || [])
+    setPaymentDues(dueResult.paymentDues || [])
+    setPayments(paymentResult.payments || [])
+    setIsDashboardLoading(false)
+  }
+
   // Load dashboard data after manager auth is ready
   useEffect(() => {
     // Wait until Redux has checked the Supabase session
@@ -117,66 +187,15 @@ function ManagerDashboard() {
       return
     }
 
-    // Async loader keeps all dashboard reads together
-    const loadDashboardData = async () => {
-      setErrorMessage('')
-      setIsDashboardLoading(true)
-
-      // Load existing manager modules in parallel
-      const [
-        tenantResult,
-        communicationResult,
-        guestResult,
-        bookingResult,
-        membershipResult,
-        dueResult,
-        paymentResult,
-      ] = await Promise.all([
-        getTenantProfiles(),
-        getCommunicationActivity(),
-        getManagerGuestVisits(),
-        getManagerAmenityBookings(),
-        getManagerMembershipRequests(),
-        getManagerPaymentDues(),
-        getManagerPayments(),
-      ])
-
-      // Show the first error if any service fails
-      if (
-        tenantResult.error ||
-        communicationResult.error ||
-        guestResult.error ||
-        bookingResult.error ||
-        membershipResult.error ||
-        dueResult.error ||
-        paymentResult.error
-      ) {
-        setErrorMessage(
-          tenantResult.error?.message ||
-            communicationResult.error?.message ||
-            guestResult.error?.message ||
-            bookingResult.error?.message ||
-            membershipResult.error?.message ||
-            dueResult.error?.message ||
-            paymentResult.error?.message ||
-            'Failed to load manager dashboard.',
-        )
-      }
-
-      // Save rows into local state
-      setTenants(tenantResult.tenants || [])
-      setCommunicationActivity(communicationResult.activity || [])
-      setGuestVisits(guestResult.visits || [])
-      setAmenityBookings(bookingResult.bookings || [])
-      setMemberships(membershipResult.memberships || [])
-      setPaymentDues(dueResult.paymentDues || [])
-      setPayments(paymentResult.payments || [])
-      setIsDashboardLoading(false)
-    }
-
     // Call loader
-    loadDashboardData()
+    loadDashboardData(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, currentProfile, sessionChecked])
+
+  // Refresh manager dashboard every 12 seconds without browser reload
+  usePolling(() => loadDashboardData(false), {
+    enabled: sessionChecked && isAuthenticated && currentProfile?.role === 'manager',
+  })
 
   // Count pending amenity work for managers
   const pendingAmenityCount = useMemo(() => {

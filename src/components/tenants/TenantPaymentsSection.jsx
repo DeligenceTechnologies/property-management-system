@@ -7,6 +7,9 @@ import { Link } from 'react-router-dom'
 // Import payment icons
 import { ArrowRight, CreditCard, Plus, ReceiptText, Save, X } from 'lucide-react'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../hooks/usePolling'
+
 // Import payment service helpers
 import {
   formatCurrency,
@@ -80,8 +83,11 @@ function TenantPaymentsSection({ tenant, currentProfile }) {
   const [dueFormValues, setDueFormValues] = useState(EMPTY_DUE_FORM)
 
   // Load selected tenant payment data
-  const loadPayments = async () => {
-    setIsLoading(true)
+  const loadPayments = async (showLoading = false) => {
+    if (showLoading) {
+      setIsLoading(true)
+    }
+
     setErrorMessage('')
 
     // Ask the payment service for selected tenant payment data
@@ -105,10 +111,15 @@ function TenantPaymentsSection({ tenant, currentProfile }) {
   useEffect(() => {
     // Schedule async loading after this render finishes
     Promise.resolve().then(() => {
-      loadPayments()
+      loadPayments(true)
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tenant.id])
+
+  // Refresh selected tenant payments every 12 seconds without browser reload
+  usePolling(() => loadPayments(false), {
+    enabled: Boolean(tenant?.id),
+  })
 
   // Calculate unpaid amount for this selected tenant
   const unpaidAmount = useMemo(

@@ -14,6 +14,9 @@ import TenantDetailsForm from '../../../components/tenants/TenantDetailsForm'
 import TenantDocumentsSection from '../../../components/tenants/TenantDocumentsSection'
 import TenantPaymentsSection from '../../../components/tenants/TenantPaymentsSection'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import tenant service functions
 import { getTenantById, updateTenantByManager } from '../../../services/tenantService'
 
@@ -102,6 +105,15 @@ function TenantDetails() {
     setupTenant()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, currentProfile, currentUser, isAuthenticated, navigate, sessionChecked, tenantId])
+
+  // Refresh selected tenant details every 12 seconds while the form is not being edited
+  usePolling(loadTenant, {
+    enabled:
+      sessionChecked &&
+      isAuthenticated &&
+      currentProfile?.role === 'manager' &&
+      !isEditingDetails,
+  })
 
   // Function to update one form input
   const handleInputChange = (event) => {

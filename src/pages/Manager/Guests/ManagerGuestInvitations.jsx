@@ -13,6 +13,9 @@ import ManagerGuestDetailsModal from '../../../components/guests/ManagerGuestDet
 import ManagerGuestFilters from '../../../components/guests/ManagerGuestFilters'
 import ManagerGuestTable from '../../../components/guests/ManagerGuestTable'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import guest service
 import { getManagerGuestVisits } from '../../../services/guestService'
 
@@ -40,27 +43,38 @@ function ManagerGuestInvitations() {
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
 
+  // Load manager invitations from Supabase
+  const loadInvitations = async (showLoading = false) => {
+    if (showLoading) {
+      setIsLoading(true)
+    }
+
+    const { visits: managerVisits, error } = await getManagerGuestVisits()
+
+    if (error) {
+      setErrorMessage(error.message)
+      setIsLoading(false)
+      return
+    }
+
+    setVisits(managerVisits)
+    setIsLoading(false)
+  }
+
   // Load manager invitations
   useEffect(() => {
     if (loading || !sessionChecked || !profile || profile.role !== 'manager') {
       return
     }
 
-    const loadInvitations = async () => {
-      const { visits: managerVisits, error } = await getManagerGuestVisits()
-
-      if (error) {
-        setErrorMessage(error.message)
-        setIsLoading(false)
-        return
-      }
-
-      setVisits(managerVisits)
-      setIsLoading(false)
-    }
-
-    loadInvitations()
+    loadInvitations(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, profile, sessionChecked])
+
+  // Refresh manager guest invitations every 12 seconds without browser reload
+  usePolling(() => loadInvitations(false), {
+    enabled: sessionChecked && isAuthenticated && profile?.role === 'manager',
+  })
 
   // Apply local manager filters
   const filteredVisits = useMemo(() => {

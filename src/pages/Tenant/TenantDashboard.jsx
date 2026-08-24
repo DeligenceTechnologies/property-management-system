@@ -23,6 +23,9 @@ import {
 // Import shared portal layout
 import PortalLayout from '../../components/layout/PortalLayout'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../hooks/usePolling'
+
 // Import existing services for documents and notifications
 import { getVisibleDocumentsForCurrentTenant } from '../../services/documentService'
 import { getVisibleNotificationsForCurrentTenant } from '../../services/notificationService'
@@ -78,6 +81,45 @@ function TenantDashboard() {
   const [isDashboardLoading, setIsDashboardLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
 
+  // Load tenant dashboard data from Supabase
+  const loadDashboardData = async (showLoading = false) => {
+    // Stop until profile exists
+    if (!profile || profile.role !== 'tenant') {
+      return
+    }
+
+    // Clear old load errors
+    setErrorMessage('')
+
+    // Only show dashboard loading on first load
+    if (showLoading) {
+      setIsDashboardLoading(true)
+    }
+
+    // Load existing modules in parallel
+    const [documentResult, notificationResult, paymentResult] = await Promise.all([
+      getVisibleDocumentsForCurrentTenant(profile),
+      getVisibleNotificationsForCurrentTenant(profile),
+      getTenantPaymentDues(),
+    ])
+
+    // Show first error if any service fails
+    if (documentResult.error || notificationResult.error || paymentResult.error) {
+      setErrorMessage(
+        documentResult.error?.message ||
+          notificationResult.error?.message ||
+          paymentResult.error?.message ||
+          'Failed to load dashboard data.',
+      )
+    }
+
+    // Save rows locally
+    setDocuments(documentResult.documents || [])
+    setNotifications(notificationResult.notifications || [])
+    setPaymentDues(paymentResult.paymentDues || [])
+    setIsDashboardLoading(false)
+  }
+
   // Load tenant dashboard data when profile is ready
   useEffect(() => {
     // Stop until Redux has checked the session and profile exists
@@ -85,38 +127,15 @@ function TenantDashboard() {
       return
     }
 
-    // Async function loads current tenant documents and notifications
-    const loadDashboardData = async () => {
-      setErrorMessage('')
-      setIsDashboardLoading(true)
-
-      // Load existing modules in parallel
-      const [documentResult, notificationResult, paymentResult] = await Promise.all([
-        getVisibleDocumentsForCurrentTenant(profile),
-        getVisibleNotificationsForCurrentTenant(profile),
-        getTenantPaymentDues(),
-      ])
-
-      // Show first error if any service fails
-      if (documentResult.error || notificationResult.error || paymentResult.error) {
-        setErrorMessage(
-          documentResult.error?.message ||
-            notificationResult.error?.message ||
-            paymentResult.error?.message ||
-                  'Failed to load dashboard data.',
-        )
-      }
-
-      // Save rows locally
-      setDocuments(documentResult.documents || [])
-      setNotifications(notificationResult.notifications || [])
-      setPaymentDues(paymentResult.paymentDues || [])
-      setIsDashboardLoading(false)
-    }
-
     // Call loader
-    loadDashboardData()
+    loadDashboardData(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, profile, sessionChecked])
+
+  // Refresh tenant dashboard every 12 seconds without browser reload
+  usePolling(() => loadDashboardData(false), {
+    enabled: sessionChecked && isAuthenticated && profile?.role === 'tenant',
+  })
 
   // Count unread notifications from loaded notification rows
   const unreadNotificationsCount = useMemo(

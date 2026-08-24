@@ -20,6 +20,9 @@ import CommunicationTenantTable from '../../../components/tenants/CommunicationT
 import ManagerDocumentUploadModal from '../../../components/tenants/ManagerDocumentUploadModal'
 import TenantFilters from '../../../components/tenants/TenantFilters'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import service functions for tenant, building, document, and notification work
 import { getCommunicationActivity } from '../../../services/buildingService'
 import {
@@ -210,6 +213,11 @@ function CommunicationCenter() {
     setupCommunicationCenter()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, currentProfile, currentUser, isAuthenticated, navigate, sessionChecked])
+
+  // Refresh tenant list and communication activity every 12 seconds without page reload
+  usePolling(() => loadPageData(filters, page), {
+    enabled: sessionChecked && isAuthenticated && currentProfile?.role === 'manager',
+  })
 
   // Function to update filters and reset back to first page
   const handleFilterChange = async (nextFilters) => {

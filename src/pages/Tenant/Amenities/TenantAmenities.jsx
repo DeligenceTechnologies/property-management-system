@@ -14,6 +14,9 @@ import MembershipForm from '../../../components/amenities/MembershipForm'
 import TenantAmenityRequests from '../../../components/amenities/TenantAmenityRequests'
 import PortalLayout from '../../../components/layout/PortalLayout'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import amenity service functions
 import {
   AMENITY_CONFIG,
@@ -77,9 +80,12 @@ function TenantAmenities() {
   const [successMessage, setSuccessMessage] = useState('')
 
   // Load tenant amenity data
-  const loadTenantAmenityData = async () => {
+  const loadTenantAmenityData = async (showLoading = false) => {
     setErrorMessage('')
-    setIsPageLoading(true)
+
+    if (showLoading) {
+      setIsPageLoading(true)
+    }
 
     const [amenityResult, bookingResult, membershipResult] = await Promise.all([
       getAmenities(),
@@ -108,8 +114,13 @@ function TenantAmenities() {
       return
     }
 
-    Promise.resolve().then(loadTenantAmenityData)
+    Promise.resolve().then(() => loadTenantAmenityData(true))
   }, [loading, profile, sessionChecked])
+
+  // Refresh tenant amenity requests every 12 seconds without browser reload
+  usePolling(() => loadTenantAmenityData(false), {
+    enabled: sessionChecked && isAuthenticated && profile?.role === 'tenant',
+  })
 
   // Load disabled slots whenever selected booking amenity or date changes
   useEffect(() => {

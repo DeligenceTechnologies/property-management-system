@@ -16,6 +16,9 @@ import DocumentUploadModal from '../../../components/documents/DocumentUploadMod
 import DocumentsLayout from '../../../components/documents/DocumentsLayout'
 import SearchBar from '../../../components/documents/SearchBar'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import document service functions
 import {
   downloadDocument,
@@ -112,6 +115,11 @@ function TenantDocuments() {
     // Call setup function
     setupPage()
   }, [authLoading, currentProfile, currentUser, isAuthenticated, navigate, sessionChecked])
+
+  // Refresh visible tenant documents every 12 seconds without browser reload
+  usePolling(() => loadDocuments(currentProfile), {
+    enabled: sessionChecked && isAuthenticated && currentProfile?.role === 'tenant',
+  })
 
   // useMemo recalculates filtered documents only when documents or search changes
   const filteredDocuments = useMemo(() => {

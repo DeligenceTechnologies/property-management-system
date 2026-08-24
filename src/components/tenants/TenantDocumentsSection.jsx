@@ -7,6 +7,9 @@ import { Download, Eye, EyeOff, RefreshCw, Trash2, Upload } from 'lucide-react'
 // Import selected-tenant upload modal
 import ManagerDocumentUploadModal from './ManagerDocumentUploadModal'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../hooks/usePolling'
+
 // Import document service functions
 import {
   changeDocumentVisibility,
@@ -71,6 +74,11 @@ function TenantDocumentsSection({ tenant, currentUser, currentProfile }) {
     setupDocuments()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tenant.id])
+
+  // Refresh selected tenant documents every 12 seconds without browser reload
+  usePolling(loadDocuments, {
+    enabled: Boolean(tenant?.id),
+  })
 
   // Function to format dates for table display
   const formatDate = (dateValue) => {

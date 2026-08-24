@@ -13,6 +13,9 @@ import { RotateCcw, Save, XCircle } from 'lucide-react'
 // Import shared manager layout
 import PortalLayout from '../../../components/layout/PortalLayout'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import tenant and payment service functions
 import { getTenantProfiles } from '../../../services/documentService'
 import {
@@ -145,6 +148,11 @@ function ManagerPayments() {
     setupPage()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, currentProfile, sessionChecked])
+
+  // Refresh manager payment data every 12 seconds without refreshing the browser
+  usePolling(() => loadPaymentData(filters), {
+    enabled: sessionChecked && isAuthenticated && currentProfile?.role === 'manager',
+  })
 
   // Calculate total unpaid amount from loaded due rows
   const totalUnpaidAmount = useMemo(
@@ -603,7 +611,7 @@ function ManagerPayments() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="min-w-[900px] w-full text-left">
+          <table className="min-w-[760px] w-full text-left">
             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-5 py-4">Tenant</th>
@@ -611,14 +619,13 @@ function ManagerPayments() {
                 <th className="px-5 py-4">Amount</th>
                 <th className="px-5 py-4">Status</th>
                 <th className="px-5 py-4">Paid At</th>
-                <th className="px-5 py-4">Stripe Session</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {payments.length === 0 && (
                 <tr>
                   <td
-                    colSpan="6"
+                    colSpan="5"
                     className="px-5 py-8 text-center text-sm font-semibold text-slate-500"
                   >
                     No payment history found.
@@ -648,9 +655,6 @@ function ManagerPayments() {
                   </td>
                   <td className="px-5 py-4 text-sm text-slate-600">
                     {formatPaymentDate(payment.paid_at)}
-                  </td>
-                  <td className="px-5 py-4 text-xs font-semibold text-slate-500">
-                    {payment.stripe_checkout_session_id || '-'}
                   </td>
                 </tr>
               ))}

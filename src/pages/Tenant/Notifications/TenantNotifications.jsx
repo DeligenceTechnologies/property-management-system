@@ -15,6 +15,9 @@ import PortalLayout from '../../../components/layout/PortalLayout'
 import TenantNotificationFilters from '../../../components/notifications/TenantNotificationFilters'
 import TenantNotificationList from '../../../components/notifications/TenantNotificationList'
 
+// Import reusable polling hook for background refresh
+import usePolling from '../../../hooks/usePolling'
+
 // Import notification service functions
 import {
   getVisibleNotificationsForCurrentTenant,
@@ -107,6 +110,11 @@ function TenantNotifications() {
     setupNotifications()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, currentProfile, isAuthenticated, navigate, sessionChecked])
+
+  // Refresh tenant notifications every 12 seconds without browser reload
+  usePolling(loadNotifications, {
+    enabled: sessionChecked && isAuthenticated && currentProfile?.role === 'tenant',
+  })
 
   // useMemo derives notification types for the dropdown without extra Supabase calls
   const notificationTypes = useMemo(() => {
