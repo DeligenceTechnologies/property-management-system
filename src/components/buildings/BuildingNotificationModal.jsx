@@ -56,10 +56,10 @@ function BuildingNotificationModal({
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-slate-950">
-              Add Building Notification
+              Add Property Notification
             </h2>
             <p className="mt-1 text-sm text-slate-500">
-              Default target is the building card you clicked.
+              Default target is the property card you clicked.
             </p>
           </div>
           <button
@@ -128,18 +128,18 @@ function BuildingNotificationModal({
 
           {/* Target building, including All Buildings */}
           <label>
-            <span className="text-sm font-semibold text-slate-700">Target Building</span>
+            <span className="text-sm font-semibold text-slate-700">Target Property</span>
             <select
               value={formValues.targetBuilding}
               onChange={(event) => updateField('targetBuilding', event.target.value)}
               className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-violet-500"
               required
             >
-              <option value="A">Building A</option>
-              <option value="B">Building B</option>
-              <option value="C">Building C</option>
-              <option value="D">Building D</option>
-              <option value="all">All Buildings</option>
+              <option value="A">Property A</option>
+              <option value="B">Property B</option>
+              <option value="C">Property C</option>
+              <option value="D">Property D</option>
+              <option value="all">All Properties</option>
             </select>
           </label>
 

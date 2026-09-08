@@ -35,7 +35,7 @@ function DocumentFilters({ filters, onFilterChange, tenants }) {
         type="text"
         value={filters.buildingId}
         onChange={(event) => updateFilter('buildingId', event.target.value)}
-        placeholder="Building"
+        placeholder="Property"
         className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none focus:border-violet-500"
       />
 
@@ -47,7 +47,7 @@ function DocumentFilters({ filters, onFilterChange, tenants }) {
         type="text"
         value={filters.flatNumber}
         onChange={(event) => updateFilter('flatNumber', event.target.value)}
-        placeholder="Flat Number"
+        placeholder="Unit Number"
         className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none focus:border-violet-500"
       />
 

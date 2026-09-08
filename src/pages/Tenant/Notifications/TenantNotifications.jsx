@@ -202,7 +202,7 @@ function TenantNotifications() {
       <PortalLayout
         role="tenant"
         title="Notifications"
-        subtitle="View personal and building updates for your property account."
+        subtitle="View personal and property updates for your property account."
         userName={currentProfile?.full_name}
       >
         <p className="text-lg font-bold text-slate-900">Loading notifications...</p>
@@ -215,7 +215,7 @@ function TenantNotifications() {
     <PortalLayout
       role="tenant"
       title="Notifications"
-      subtitle="View personal and building updates for your property account."
+      subtitle="View personal and property updates for your property account."
       userName={currentProfile?.full_name}
     >
       {/* Page header */}
@@ -226,7 +226,7 @@ function TenantNotifications() {
           </p>
           <h1 className="mt-2 text-3xl font-bold text-slate-950">Notifications</h1>
           <p className="mt-2 text-sm text-slate-500">
-            View personal and building updates for your property account.
+            View personal and property updates for your property account.
           </p>
         </div>
 

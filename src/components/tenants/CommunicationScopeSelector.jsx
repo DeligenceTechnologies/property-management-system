@@ -2,13 +2,13 @@
 const SCOPE_OPTIONS = [
   {
     id: 'all',
-    label: 'All Buildings',
-    description: 'Send to every tenant in every building.',
+    label: 'All Properties',
+    description: 'Send to every tenant in every property.',
   },
   {
     id: 'building',
-    label: 'Specific Building',
-    description: 'Send to tenants in selected buildings.',
+    label: 'Specific Property',
+    description: 'Send to tenants in selected properties.',
   },
   {
     id: 'tenant',
@@ -75,7 +75,7 @@ function CommunicationScopeSelector({
       {/* Specific building checkboxes */}
       {selectedScope === 'building' && (
         <div className="mt-5">
-          <p className="text-sm font-semibold text-slate-700">Select Buildings</p>
+          <p className="text-sm font-semibold text-slate-700">Select Properties</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {BUILDING_CHOICES.map((buildingId) => (
               <label
@@ -88,7 +88,7 @@ function CommunicationScopeSelector({
                   onChange={() => onBuildingToggle(buildingId)}
                   className="h-4 w-4 accent-violet-700"
                 />
-                Building {buildingId}
+                Property {buildingId}
               </label>
             ))}
           </div>

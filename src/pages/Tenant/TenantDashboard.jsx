@@ -202,7 +202,7 @@ function TenantDashboard() {
       <section className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
-            Tenant Home
+            Resident dashboard
           </p>
           <h1 className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
             Welcome back, {userName}
@@ -240,20 +240,20 @@ function TenantDashboard() {
           icon={BellRing}
           label="Unread Notifications"
           value={unreadNotificationsCount}
-          helper="Updates from manager and building"
+          helper="Updates from manager and property"
           colorClass="bg-violet-50 text-violet-700"
         />
         <SummaryCard
           icon={FolderOpen}
           label="Documents"
           value={documents.length}
-          helper={`${personalDocumentsCount} personal, ${buildingDocumentsCount} building`}
+          helper={`${personalDocumentsCount} personal, ${buildingDocumentsCount} property`}
           colorClass="bg-teal-50 text-teal-700"
         />
         <SummaryCard
           icon={Car}
-          label="Parking Slot"
-          value={profile.parking_slot_allotted || 'Not allotted'}
+          label="Assigned parking space"
+          value={profile.parking_slot_allotted || 'Not assigned'}
           helper="Managed by your property manager"
           colorClass="bg-amber-50 text-amber-700"
         />
@@ -332,7 +332,7 @@ function TenantDashboard() {
               <div>
                 <h2 className="text-xl font-bold text-slate-950">Recent Documents</h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Latest personal and building documents visible to you.
+                  Latest personal and property documents visible to you.
                 </p>
               </div>
               <Link
@@ -365,7 +365,7 @@ function TenantDashboard() {
                       </p>
                       <p className="mt-1 text-sm text-slate-500">
                         {document.document_type || 'Document'} -{' '}
-                        {document.scope === 'building' ? 'Building' : 'Personal'}
+                        {document.scope === 'building' ? 'Property' : 'Personal'}
                       </p>
                     </div>
                   </div>
@@ -435,7 +435,7 @@ function TenantDashboard() {
               <div>
                 <h2 className="text-xl font-bold text-slate-950">Notifications</h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Recent building and personal updates.
+                  Recent property and personal updates.
                 </p>
               </div>
               <Link
@@ -483,7 +483,7 @@ function TenantDashboard() {
             </div>
             <div className="mt-5 grid gap-3">
               <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
-                <span className="text-sm font-semibold text-slate-500">Building</span>
+                <span className="text-sm font-semibold text-slate-500">Property</span>
                 <span className="text-sm font-bold text-slate-950">
                   {profile.building_id || '-'}
                 </span>
@@ -495,7 +495,7 @@ function TenantDashboard() {
                 </span>
               </div>
               <div className="flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3">
-                <span className="text-sm font-semibold text-slate-500">Flat</span>
+                <span className="text-sm font-semibold text-slate-500">Unit</span>
                 <span className="text-sm font-bold text-slate-950">
                   {profile.flat_number || '-'}
                 </span>
@@ -503,7 +503,7 @@ function TenantDashboard() {
               <div className="flex items-center justify-between rounded-xl bg-amber-50 px-4 py-3">
                 <span className="text-sm font-semibold text-amber-700">Parking</span>
                 <span className="text-sm font-bold text-amber-900">
-                  {profile.parking_slot_allotted || 'Not allotted'}
+                  {profile.parking_slot_allotted || 'Not assigned'}
                 </span>
               </div>
             </div>

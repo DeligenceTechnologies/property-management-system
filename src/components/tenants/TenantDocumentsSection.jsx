@@ -223,7 +223,7 @@ function TenantDocumentsSection({ tenant, currentUser, currentProfile }) {
         <div>
           <h2 className="text-2xl font-bold text-slate-950">Documents</h2>
           <p className="mt-2 text-sm text-slate-500">
-            Manage personal documents and review building documents visible to this tenant.
+            Manage personal documents and review property documents visible to this tenant.
           </p>
         </div>
 
@@ -264,8 +264,8 @@ function TenantDocumentsSection({ tenant, currentUser, currentProfile }) {
                 <th className="px-4 py-3">Scope</th>
                 <th className="px-4 py-3">Document Type</th>
                 <th className="px-4 py-3">Upload Date</th>
-                <th className="px-4 py-3">Building</th>
-                <th className="px-4 py-3">Flat</th>
+                <th className="px-4 py-3">Property</th>
+                <th className="px-4 py-3">Unit</th>
                 <th className="px-4 py-3">Visible to Tenant</th>
                 <th className="px-4 py-3">Actions</th>
               </tr>
@@ -297,10 +297,10 @@ function TenantDocumentsSection({ tenant, currentUser, currentProfile }) {
                           : 'bg-emerald-50 text-emerald-700'
                       }`}
                     >
-                      {document.scope === 'building' ? 'Building' : 'Personal'}
+                      {document.scope === 'building' ? 'Property' : 'Personal'}
                     </span>
                     <p className="mt-1 text-xs font-semibold text-slate-400">
-                      {document.target_all_buildings ? 'All Buildings' : `Building ${document.building_id || '-'}`}
+                      {document.target_all_buildings ? 'All Properties' : `Property ${document.building_id || '-'}`}
                     </p>
                   </td>
                   <td className="px-4 py-4 text-sm text-slate-600">

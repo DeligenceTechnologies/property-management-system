@@ -97,7 +97,7 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             icon: CalendarCheck,
           },
           {
-            label: 'Complaints',
+            label: 'Maintenance Requests',
             path: '/manager/complaints',
             icon: Siren,
           },
@@ -189,7 +189,7 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
 
   // Return the shared portal shell
   return (
-    <div className="flex min-h-screen w-full overflow-x-hidden bg-slate-50">
+    <div className="portal-shell flex min-h-screen w-full overflow-x-hidden bg-slate-50">
       {/* Left sidebar starts */}
       <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white p-5 lg:block">
         {/* Product and role block */}
@@ -203,7 +203,7 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
         </div>
 
         {/* Sidebar navigation */}
-        <nav className="mt-6 space-y-2">
+        <nav aria-label="Main navigation" className="mt-6 space-y-2">
           {sidebarLinks.map((link) => {
             // Store icon component before rendering it
             const LinkIcon = link.icon
@@ -220,7 +220,7 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
                   }`
                 }
               >
-                <LinkIcon size={18} />
+                <LinkIcon size={18} className="shrink-0" />
                 {link.label}
               </NavLink>
             )
@@ -250,6 +250,8 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
                 {/* Profile dropdown button */}
                 <button
                   type="button"
+                  aria-label="Open account menu"
+                  aria-expanded={isProfileMenuOpen}
                   onClick={() => setIsProfileMenuOpen((currentValue) => !currentValue)}
                   className="flex max-w-full items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
                 >
@@ -290,14 +292,14 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
         </header>
 
         {/* Main page content starts */}
-        <main className="min-w-0 flex-1 overflow-x-hidden p-3 pb-24 sm:p-6 sm:pb-24 lg:p-8">
+        <main className="portal-content min-w-0 flex-1 overflow-x-hidden p-4 pb-28 sm:p-6 sm:pb-28 lg:p-8">
           {children}
         </main>
       </div>
 
       {/* Mobile navigation appears when desktop sidebar is hidden */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-2 py-2 shadow-2xl shadow-slate-900/10 backdrop-blur lg:hidden">
-        <div className="flex items-center gap-2 overflow-x-auto">
+      <nav aria-label="Mobile navigation" className="portal-mobile-nav fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-2 py-2 shadow-2xl shadow-slate-900/10 backdrop-blur lg:hidden">
+        <div className="flex items-stretch gap-2 overflow-x-auto">
           {sidebarLinks.map((link) => {
             // Store icon component before rendering it
             const LinkIcon = link.icon
@@ -309,13 +311,13 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
                 to={link.path}
                 end={link.path === dashboardPath}
                 className={({ isActive }) =>
-                  `flex min-w-20 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-bold ${
+                  `flex min-w-24 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold ${
                     isActive ? roleTheme.activeLink : 'text-slate-500 hover:bg-slate-100'
                   }`
                 }
               >
                 <LinkIcon size={18} />
-                <span className="max-w-20 truncate whitespace-nowrap">{link.label}</span>
+                <span className="max-w-28 text-center leading-4">{link.label}</span>
               </NavLink>
             )
           })}

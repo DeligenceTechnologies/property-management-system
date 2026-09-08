@@ -5,9 +5,9 @@ function BuildingActivityTable({ activity, hasActiveFilter }) {
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       {/* Activity header */}
       <div>
-        <h2 className="text-2xl font-bold text-slate-950">Recent Building Activity</h2>
+        <h2 className="text-2xl font-bold text-slate-950">Recent Property Activity</h2>
         <p className="mt-2 text-sm text-slate-500">
-          Building document and notification activity will appear here when available.
+          Property document and notification activity will appear here when available.
         </p>
       </div>
 
@@ -16,8 +16,8 @@ function BuildingActivityTable({ activity, hasActiveFilter }) {
         <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
           <p className="text-sm font-semibold text-slate-600">
             {hasActiveFilter
-              ? 'No building activity matches the selected filters yet.'
-              : 'No recent building activity yet.'}
+              ? 'No property activity matches the selected filters yet.'
+              : 'No recent property activity yet.'}
           </p>
         </div>
       )}
@@ -29,7 +29,7 @@ function BuildingActivityTable({ activity, hasActiveFilter }) {
             <table className="w-full min-w-225 text-left">
               <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
-                  <th className="px-4 py-3">Building</th>
+                  <th className="px-4 py-3">Property</th>
                   <th className="px-4 py-3">Item</th>
                   <th className="px-4 py-3">Scope</th>
                   <th className="px-4 py-3">Type</th>

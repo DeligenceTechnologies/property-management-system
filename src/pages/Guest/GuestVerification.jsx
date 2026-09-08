@@ -82,11 +82,11 @@ function GuestVerification() {
             {pass && (
               <div className="mt-6 grid gap-3 text-left sm:grid-cols-2">
                 <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
-                  <span className="font-bold text-slate-900">Building:</span>{' '}
+                  <span className="font-bold text-slate-900">Property:</span>{' '}
                   {pass.building_id}
                 </p>
                 <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
-                  <span className="font-bold text-slate-900">Flat:</span>{' '}
+                  <span className="font-bold text-slate-900">Unit:</span>{' '}
                   {pass.flat_number}
                 </p>
                 <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">

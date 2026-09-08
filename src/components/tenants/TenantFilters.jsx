@@ -26,24 +26,24 @@ function TenantFilters({ filters, onFilterChange }) {
 
       {/* Building id filter */}
       <label>
-        <span className="text-sm font-semibold text-slate-700">Building ID</span>
+        <span className="text-sm font-semibold text-slate-700">Property ID</span>
         <input
           type="text"
           value={filters.buildingId}
           onChange={(event) => updateFilter('buildingId', event.target.value)}
-          placeholder="Building"
+          placeholder="Property"
           className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-violet-500"
         />
       </label>
 
       {/* Flat number filter */}
       <label>
-        <span className="text-sm font-semibold text-slate-700">Flat Number</span>
+        <span className="text-sm font-semibold text-slate-700">Unit Number</span>
         <input
           type="text"
           value={filters.flatNumber}
           onChange={(event) => updateFilter('flatNumber', event.target.value)}
-          placeholder="Flat"
+          placeholder="Unit"
           className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-violet-500"
         />
       </label>

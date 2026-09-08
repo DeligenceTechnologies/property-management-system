@@ -132,13 +132,13 @@ function CommunicationCenter() {
   // Build a readable label for the current communication scope
   const selectedScopeLabel = useMemo(() => {
     if (selectedScope === 'all') {
-      return 'All Buildings'
+      return 'All Properties'
     }
 
     if (selectedScope === 'building') {
       return selectedBuildings.length > 0
-        ? selectedBuildings.map((buildingId) => `Building ${buildingId}`).join(', ')
-        : 'Specific Buildings'
+        ? selectedBuildings.map((buildingId) => `Property ${buildingId}`).join(', ')
+        : 'Specific Properties'
     }
 
     return selectedTenants.length > 0
@@ -303,7 +303,7 @@ function CommunicationCenter() {
   // Function to open notification modal
   const handleOpenNotificationModal = () => {
     if (selectedScope === 'building' && selectedBuildings.length === 0) {
-      setErrorMessage('Select at least one building before creating a building notification.')
+      setErrorMessage('Select at least one property before creating a property notification.')
       return
     }
 
@@ -323,7 +323,7 @@ function CommunicationCenter() {
   // Function to open document modal
   const handleOpenDocumentModal = () => {
     if (selectedScope === 'building' && selectedBuildings.length === 0) {
-      setErrorMessage('Select at least one building before uploading a building document.')
+      setErrorMessage('Select at least one property before uploading a property document.')
       return
     }
 
@@ -720,7 +720,7 @@ function CommunicationCenter() {
     <PortalLayout
       role="manager"
       title="Communication Center"
-      subtitle="Send documents and notifications by building or tenant."
+      subtitle="Send documents and notifications by property or tenant."
       userName={currentProfile?.full_name}
     >
       {/* Page header actions */}

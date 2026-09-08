@@ -27,14 +27,14 @@ function ManagerGuestFilters({ filters, onFilterChange }) {
           type="text"
           value={filters.buildingId}
           onChange={(event) => updateFilter('buildingId', event.target.value)}
-          placeholder="Building"
+          placeholder="Property"
           className={inputClass}
         />
         <input
           type="text"
           value={filters.flatNumber}
           onChange={(event) => updateFilter('flatNumber', event.target.value)}
-          placeholder="Flat"
+          placeholder="Unit"
           className={inputClass}
         />
         <input

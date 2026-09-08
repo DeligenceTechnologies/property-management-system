@@ -10,8 +10,8 @@ function ManagerBookingTable({ bookings, tenantsById, onApprove, onDecline }) {
           <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <th className="px-4 py-3">Tenant Name</th>
-              <th className="px-4 py-3">Building</th>
-              <th className="px-4 py-3">Flat</th>
+              <th className="px-4 py-3">Property</th>
+              <th className="px-4 py-3">Unit</th>
               <th className="px-4 py-3">Amenity</th>
               <th className="px-4 py-3">Date</th>
               <th className="px-4 py-3">Time Slot</th>

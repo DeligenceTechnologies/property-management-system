@@ -102,7 +102,7 @@ function DashboardGreeting({ expectedRole }) {
             </h2>
             <p className="mt-1 text-sm text-slate-500">
               {expectedRole === 'manager'
-                ? 'Send documents and notifications by building or tenant.'
+                ? 'Send documents and notifications by property or tenant.'
                 : 'Upload, search, download, and manage property documents.'}
             </p>
           </div>
@@ -121,7 +121,7 @@ function DashboardGreeting({ expectedRole }) {
               <h3 className="text-lg font-bold text-slate-950">{shortcutTitle}</h3>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
                 {expectedRole === 'manager'
-                  ? 'Choose all buildings, selected buildings, or selected tenants before sending documents and notifications.'
+                  ? 'Choose all properties, selected properties, or selected tenants before sending documents and notifications.'
                   : 'View documents uploaded by you or your manager, upload new documents, and download files.'}
               </p>
               <div className={`mt-4 flex items-center gap-2 text-sm font-bold ${dashboardTheme.link}`}>

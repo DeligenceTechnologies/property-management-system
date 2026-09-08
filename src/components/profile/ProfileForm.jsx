@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom'
 
 // Import shared layout used by dashboard and documents
 import PortalLayout from '../layout/PortalLayout'
+import ThemeSettings from './ThemeSettings'
 
 // Import Redux actions for updating profile
 import { updateProfile, updateTenantOwnProfile } from '../../redux/slices/authSlice'
@@ -145,6 +146,7 @@ function ProfileForm({ expectedRole }) {
       subtitle="View and update your account details."
       userName={profile.full_name || profile.email}
     >
+      <ThemeSettings />
       <form
         onSubmit={handleSubmit}
         className="max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
@@ -194,7 +196,7 @@ function ProfileForm({ expectedRole }) {
               disabled
             />
             <ProfileInput
-              label="Building ID"
+              label="Property ID"
               name="building_id"
               value={formValues.building_id}
               onChange={handleInputChange}
@@ -208,14 +210,14 @@ function ProfileForm({ expectedRole }) {
               disabled
             />
             <ProfileInput
-              label="Flat Number"
+              label="Unit Number"
               name="flat_number"
               value={formValues.flat_number}
               onChange={handleInputChange}
               disabled
             />
             <ProfileInput
-              label="Parking Slot Allotted"
+              label="Assigned parking space"
               name="parking_slot_allotted"
               value={formValues.parking_slot_allotted}
               onChange={handleInputChange}

@@ -2,6 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script src="/theme-init.js"></script>
+    <!-- OneSignal loads before login so the Login click can open the native browser prompt. -->
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      window.OneSignalDeferred.push(async function (OneSignal) {
+        await OneSignal.init({
+          appId: "%VITE_ONESIGNAL_APP_ID%",
+          allowLocalhostAsSecureOrigin: true,
+        });
+        window.OneSignalSDK = OneSignal;
+      });
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>property-management-system</title>

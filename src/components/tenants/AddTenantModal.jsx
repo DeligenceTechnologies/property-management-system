@@ -44,9 +44,9 @@ function AddTenantModal({ isOpen, isSubmitting, errorMessage, onClose, onSubmit 
       ['full_name', 'Full Name'],
       ['email', 'Email'],
       ['phone', 'Phone Number'],
-      ['building_id', 'Building ID'],
+      ['building_id', 'Property ID'],
       ['floor', 'Floor Number'],
-      ['flat_number', 'Flat Number'],
+      ['flat_number', 'Unit Number'],
     ]
 
     // Find the first required field that is still empty
@@ -189,7 +189,7 @@ function AddTenantModal({ isOpen, isSubmitting, errorMessage, onClose, onSubmit 
           </label>
 
           <label>
-            <span className="text-sm font-semibold text-slate-700">Building ID *</span>
+            <span className="text-sm font-semibold text-slate-700">Property ID *</span>
             <input
               type="text"
               name="building_id"
@@ -213,7 +213,7 @@ function AddTenantModal({ isOpen, isSubmitting, errorMessage, onClose, onSubmit 
           </label>
 
           <label>
-            <span className="text-sm font-semibold text-slate-700">Flat Number *</span>
+            <span className="text-sm font-semibold text-slate-700">Unit Number *</span>
             <input
               type="text"
               name="flat_number"
@@ -254,7 +254,7 @@ function AddTenantModal({ isOpen, isSubmitting, errorMessage, onClose, onSubmit 
 
           <label className="md:col-span-2">
             <span className="text-sm font-semibold text-slate-700">
-              Parking Slot / Parking Number
+              Assigned parking space / Parking Number
             </span>
             <input
               type="text"

@@ -111,7 +111,7 @@ function ManagerComplaints() {
         tenantResult.error?.message ||
           complaintResult.error?.message ||
           approvalResult.error?.message ||
-          'Failed to load complaints.',
+          'Failed to load maintenance requests.',
       )
     }
 
@@ -210,18 +210,18 @@ function ManagerComplaints() {
   // Decide table title based on selected tab
   const complaintTableTitle =
     activeTab === 'solved'
-      ? 'Solved Complaints'
+      ? 'Solved Maintenance Requests'
       : activeTab === 'unsolved'
-        ? 'Unsolved Complaints'
-        : 'All Tenant Complaints'
+        ? 'Unsolved Maintenance Requests'
+        : 'All Tenant Maintenance Requests'
 
   // Decide empty message based on selected tab
   const complaintEmptyMessage =
     activeTab === 'solved'
-      ? 'No solved complaints found.'
+      ? 'No solved maintenance requests found.'
       : activeTab === 'unsolved'
-        ? 'No unsolved complaints found.'
-        : 'No tenant complaints found.'
+        ? 'No unsolved maintenance requests found.'
+        : 'No tenant maintenance requests found.'
 
   // Approve or disapprove one manager approval request
   const handleApprovalAction = async (requestId, approved) => {
@@ -255,14 +255,14 @@ function ManagerComplaints() {
     await loadComplaintData()
 
     // Show success message
-    setSuccessMessage(approved ? 'Complaint approved.' : 'Complaint disapproved.')
+    setSuccessMessage(approved ? 'Maintenance Request approved.' : 'Maintenance Request disapproved.')
     setActionRequestId('')
   }
 
   // Show loading shell while auth checks
   if (authLoading || !sessionChecked) {
     return (
-      <PortalLayout role="manager" title="Complaints" subtitle="Loading complaints.">
+      <PortalLayout role="manager" title="Maintenance Requests" subtitle="Loading maintenance requests.">
         <p className="text-lg font-bold text-slate-900">Loading...</p>
       </PortalLayout>
     )
@@ -282,20 +282,20 @@ function ManagerComplaints() {
   return (
     <PortalLayout
       role="manager"
-      title="Complaints"
-      subtitle="Review tenant complaints, approval cases, and status."
+      title="Maintenance Requests"
+      subtitle="Review tenant maintenance requests, approval cases, and status."
       userName={currentProfile.full_name}
     >
       {/* Page title */}
       <section>
         <p className="text-sm font-semibold uppercase tracking-wide text-violet-700">
-          Manager Complaints
+          Manager Maintenance Requests
         </p>
         <h1 className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
-          Complaints Center
+          Maintenance Requests Center
         </h1>
         <p className="mt-2 text-sm font-semibold text-slate-500">
-          Track complaint status and approve escalated cases before they continue.
+          Track maintenance request status and approve escalated cases before they continue.
         </p>
       </section>
 
@@ -315,7 +315,7 @@ function ManagerComplaints() {
       <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <ComplaintSummaryCard
           icon={ClipboardList}
-          label="Total Complaints"
+          label="Total Maintenance Requests"
           value={complaintStats.total}
           helper="From Final_decision"
           colorClass="bg-violet-50 text-violet-700"
@@ -329,14 +329,14 @@ function ManagerComplaints() {
         />
         <ComplaintSummaryCard
           icon={Clock3}
-          label="Pending Complaints"
+          label="Pending Maintenance Requests"
           value={complaintStats.pending}
           helper="Not completed"
           colorClass="bg-sky-50 text-sky-700"
         />
         <ComplaintSummaryCard
           icon={CheckCircle2}
-          label="Completed Complaints"
+          label="Completed Maintenance Requests"
           value={complaintStats.completed}
           helper="Status is COMPLETED"
           colorClass="bg-emerald-50 text-emerald-700"
@@ -355,7 +355,7 @@ function ManagerComplaints() {
                 : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
             }`}
           >
-            All Complaints
+            All Maintenance Requests
           </button>
           <button
             type="button"
@@ -366,7 +366,7 @@ function ManagerComplaints() {
                 : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
             }`}
           >
-            Unsolved Complaints
+            Unsolved Maintenance Requests
           </button>
           <button
             type="button"
@@ -377,7 +377,7 @@ function ManagerComplaints() {
                 : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
             }`}
           >
-            Solved Complaints
+            Solved Maintenance Requests
           </button>
           <button
             type="button"
@@ -410,8 +410,8 @@ function ManagerComplaints() {
               <tr>
                 <th className="px-5 py-4">Request ID</th>
                 <th className="px-5 py-4">Tenant</th>
-                <th className="px-5 py-4">Flat</th>
-                <th className="px-5 py-4">Building</th>
+                <th className="px-5 py-4">Unit</th>
+                <th className="px-5 py-4">Property</th>
                 <th className="px-5 py-4">Category</th>
                 <th className="px-5 py-4">Urgency</th>
                 <th className="px-5 py-4">Reason</th>
@@ -505,7 +505,7 @@ function ManagerComplaints() {
         <div className="border-b border-slate-100 p-5">
           <h2 className="text-2xl font-bold text-slate-950">{complaintTableTitle}</h2>
           <p className="mt-1 text-sm font-semibold text-slate-500">
-            Complaint status rows loaded from Final_decision.
+            Maintenance Request status rows loaded from Final_decision.
           </p>
         </div>
 
@@ -515,8 +515,8 @@ function ManagerComplaints() {
               <tr>
                 <th className="px-5 py-4">Request ID</th>
                 <th className="px-5 py-4">Tenant</th>
-                <th className="px-5 py-4">Flat</th>
-                <th className="px-5 py-4">Building</th>
+                <th className="px-5 py-4">Unit</th>
+                <th className="px-5 py-4">Property</th>
                 <th className="px-5 py-4">Category</th>
                 <th className="px-5 py-4">Status</th>
               </tr>
@@ -525,7 +525,7 @@ function ManagerComplaints() {
               {isLoading ? (
                 <tr>
                   <td colSpan="6" className="px-5 py-8 text-center text-slate-500">
-                    Loading complaints...
+                    Loading maintenance requests...
                   </td>
                 </tr>
               ) : visibleComplaints.length === 0 ? (

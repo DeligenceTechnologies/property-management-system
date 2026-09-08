@@ -13,17 +13,17 @@ function BuildingFilters({ filters, onFilterChange }) {
     <div className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-2">
       {/* Building filter */}
       <label>
-        <span className="text-sm font-semibold text-slate-700">Building</span>
+        <span className="text-sm font-semibold text-slate-700">Property</span>
         <select
           value={filters.buildingId}
           onChange={(event) => updateFilter('buildingId', event.target.value)}
           className="mt-2 h-11 w-full rounded-xl border border-slate-200 px-3 text-sm outline-none focus:border-violet-500"
         >
-          <option value="all">All Buildings</option>
-          <option value="A">Building A</option>
-          <option value="B">Building B</option>
-          <option value="C">Building C</option>
-          <option value="D">Building D</option>
+          <option value="all">All Properties</option>
+          <option value="A">Property A</option>
+          <option value="B">Property B</option>
+          <option value="C">Property C</option>
+          <option value="D">Property D</option>
         </select>
       </label>
 

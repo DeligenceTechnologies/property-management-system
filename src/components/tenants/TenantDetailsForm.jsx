@@ -87,7 +87,7 @@ function TenantDetailsForm({
 
         {/* Building id input */}
         <label>
-          <span className="text-sm font-semibold text-slate-700">Building ID</span>
+          <span className="text-sm font-semibold text-slate-700">Property ID</span>
           <input
             type="text"
             name="building_id"
@@ -113,7 +113,7 @@ function TenantDetailsForm({
 
         {/* Flat number input */}
         <label>
-          <span className="text-sm font-semibold text-slate-700">Flat Number</span>
+          <span className="text-sm font-semibold text-slate-700">Unit Number</span>
           <input
             type="text"
             name="flat_number"
@@ -127,7 +127,7 @@ function TenantDetailsForm({
         {/* Parking slot input is managed by manager only */}
         <label>
           <span className="text-sm font-semibold text-slate-700">
-            Parking Slot Allotted
+            Assigned parking space
           </span>
           <input
             type="text"

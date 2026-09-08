@@ -261,7 +261,7 @@ function TenantMaintenance() {
 
     // Stop if complaint details are empty
     if (!formValues.complaint.trim()) {
-      setErrorMessage('Please describe the complaint before submitting.')
+      setErrorMessage('Please describe the maintenance request before submitting.')
       return
     }
 
@@ -348,7 +348,7 @@ function TenantMaintenance() {
           Tenant Maintenance
         </p>
         <h1 className="mt-2 text-3xl font-bold text-slate-950 sm:text-4xl">
-          Maintenance / Complaint
+          Maintenance Requests
         </h1>
         <p className="mt-2 text-sm font-semibold text-slate-500">
           Send maintenance issues to the property team with category, urgency, and location.
@@ -478,7 +478,7 @@ function TenantMaintenance() {
               <ClipboardList size={28} />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-slate-950">Recent Complaint</h2>
+              <h2 className="text-2xl font-bold text-slate-950">Recent Maintenance Request</h2>
               <p className="mt-1 text-sm font-semibold text-slate-500">
                 Latest status for this tenant from Final_decision.
               </p>
@@ -528,7 +528,7 @@ function TenantMaintenance() {
               <p className="text-sm font-bold text-slate-500">
                 {lastSubmittedRequestId
                   ? `Request ${lastSubmittedRequestId} was submitted. Waiting for Final_decision row.`
-                  : 'No complaint submitted yet.'}
+                  : 'No maintenance request submitted yet.'}
               </p>
             )}
           </div>

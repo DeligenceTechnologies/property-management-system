@@ -20,13 +20,13 @@ function DocumentRow({ document, role, showScopeColumn, onDownload, onDelete, on
   const isBuildingDocument = document.scope === 'building'
 
   // Scope label helps tenants understand why a row is visible
-  const scopeLabel = isBuildingDocument ? 'Building' : 'Personal'
+  const scopeLabel = isBuildingDocument ? 'Property' : 'Personal'
 
   // Scope detail shows the exact building target when available
   const scopeDetail = document.target_all_buildings
-    ? 'All Buildings'
+    ? 'All Properties'
     : document.building_id
-      ? `Building ${document.building_id}`
+      ? `Property ${document.building_id}`
       : 'Your account'
 
   // Return one table row

@@ -24,8 +24,8 @@ function CommunicationTenantTable({ tenants, selectedTenantIds = [], onToggleTen
             <tr>
               <th className="px-4 py-3">Select</th>
               <th className="px-4 py-3">Tenant Name</th>
-              <th className="px-4 py-3">Building ID</th>
-              <th className="px-4 py-3">Flat Number</th>
+              <th className="px-4 py-3">Property ID</th>
+              <th className="px-4 py-3">Unit Number</th>
             </tr>
           </thead>
           <tbody>

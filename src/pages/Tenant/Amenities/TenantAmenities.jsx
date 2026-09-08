@@ -211,7 +211,7 @@ function TenantAmenities() {
     setSuccessMessage('')
 
     if (!profile.building_id || !profile.flat_number) {
-      setErrorMessage('Building and flat number are required in your profile before booking.')
+      setErrorMessage('Property and unit number are required in your profile before booking.')
       return
     }
 
@@ -246,7 +246,7 @@ function TenantAmenities() {
     setSuccessMessage('')
 
     if (!profile.building_id || !profile.flat_number) {
-      setErrorMessage('Building and flat number are required in your profile before requesting access.')
+      setErrorMessage('Property and unit number are required in your profile before requesting access.')
       return
     }
 

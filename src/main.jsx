@@ -9,9 +9,11 @@ import { Provider } from 'react-redux'
 
 // Import global CSS and Tailwind CSS styles
 import './index.css'
+import './theme/theme.css'
 
 // Import the main App component
 import App from './App.jsx'
+import ThemeProvider from './theme/ThemeProvider'
 
 // Import the Redux store
 import { store } from './redux/store'
@@ -21,7 +23,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* Provider makes Redux auth/profile state available everywhere */}
     <Provider store={store}>
-      <App />
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
     </Provider>
   </StrictMode>,
 )

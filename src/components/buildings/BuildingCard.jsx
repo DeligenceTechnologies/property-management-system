@@ -15,7 +15,7 @@ function BuildingCard({ building, onAddNotification, onAddDocument }) {
         <div>
           <h2 className="text-2xl font-bold text-slate-950">{building.name}</h2>
           <p className="mt-1 text-sm font-semibold text-slate-500">
-            Building ID: {building.id}
+            Property ID: {building.id}
           </p>
         </div>
       </div>

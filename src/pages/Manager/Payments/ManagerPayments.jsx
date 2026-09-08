@@ -362,7 +362,7 @@ function ManagerPayments() {
               <option value="">Select tenant</option>
               {tenants.map((tenant) => (
                 <option key={tenant.id} value={tenant.id}>
-                  {tenant.full_name} - Building {tenant.building_id || '-'} / Flat{' '}
+                  {tenant.full_name} - Property {tenant.building_id || '-'} / Unit{' '}
                   {tenant.flat_number || '-'}
                 </option>
               ))}
@@ -542,7 +542,7 @@ function ManagerPayments() {
                     <td className="px-5 py-4">
                       <p className="text-sm font-bold text-slate-900">{tenantName}</p>
                       <p className="mt-1 text-xs font-semibold text-slate-500">
-                        Building {due.tenant?.building_id || '-'} / Flat{' '}
+                        Property {due.tenant?.building_id || '-'} / Unit{' '}
                         {due.tenant?.flat_number || '-'}
                       </p>
                     </td>
@@ -640,7 +640,7 @@ function ManagerPayments() {
                       {payment.tenant?.full_name || 'Tenant'}
                     </p>
                     <p className="mt-1 text-xs font-semibold text-slate-500">
-                      Building {payment.tenant?.building_id || '-'} / Flat{' '}
+                      Property {payment.tenant?.building_id || '-'} / Unit{' '}
                       {payment.tenant?.flat_number || '-'}
                     </p>
                   </td>

@@ -11,7 +11,7 @@ function TenantNotificationList({ notifications, isActionLoading, onMarkAsRead }
       <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center shadow-sm">
         <p className="text-lg font-bold text-slate-900">No notifications found.</p>
         <p className="mt-2 text-sm text-slate-500">
-          New personal or building updates will appear here.
+          New personal or property updates will appear here.
         </p>
       </div>
     )
@@ -23,11 +23,11 @@ function TenantNotificationList({ notifications, isActionLoading, onMarkAsRead }
       {/* map() renders every visible tenant notification */}
       {notifications.map((notification) => {
         // Dynamic badges display scope, type, and read status
-        const scopeLabel = notification.scope === 'building' ? 'Building' : 'Personal'
+        const scopeLabel = notification.scope === 'building' ? 'Property' : 'Personal'
         const targetLabel = notification.target_all_buildings
-          ? 'All Buildings'
+          ? 'All Properties'
           : notification.building_id
-            ? `Building ${notification.building_id}`
+            ? `Property ${notification.building_id}`
             : 'Your account'
         const readLabel = notification.is_read ? 'Read' : 'Unread'
         const createdDate = notification.created_at

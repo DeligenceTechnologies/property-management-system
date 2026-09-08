@@ -247,7 +247,7 @@ function TenantNotificationSection({ tenant, currentUser }) {
         <div>
           <h2 className="text-2xl font-bold text-slate-950">Notifications</h2>
           <p className="mt-2 text-sm text-slate-500">
-            Create personal notifications and review building notifications for this tenant.
+            Create personal notifications and review property notifications for this tenant.
           </p>
         </div>
 

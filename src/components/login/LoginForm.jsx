@@ -15,6 +15,7 @@ import RoleSelector from './RoleSelector'
 
 // Import Redux login action
 import { loginWithEmail } from '../../redux/slices/authSlice'
+import { requestBrowserNotificationPermission } from '../../services/browserNotificationPermission'
 
 // LoginForm component starts here
 function LoginForm() {
@@ -47,6 +48,9 @@ function LoginForm() {
   // Function to handle form submit
   const handleLogin = async (event) => {
     event.preventDefault()
+
+    // The Login click (or Enter key) supplies the browser's required user gesture.
+    requestBrowserNotificationPermission()
 
     // Dispatch profile after login and store it in Redux
     const result = await dispatch(loginWithEmail({ email, password }))
@@ -99,6 +103,7 @@ function LoginForm() {
             <input
               id="email"
               type="email"
+              required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Enter your email"
@@ -118,6 +123,7 @@ function LoginForm() {
             <input
               id="password"
               type={showPassword ? 'text' : 'password'}
+              required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Enter your password"

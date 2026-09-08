@@ -22,9 +22,9 @@ function NotificationRow({ notification, onEdit, onDelete }) {
 
   // Target label explains why the selected tenant can see this row
   const targetLabel = notification.target_all_buildings
-    ? 'All Buildings'
+    ? 'All Properties'
     : notification.building_id
-      ? `Building ${notification.building_id}`
+      ? `Property ${notification.building_id}`
       : 'Selected tenant'
 
   // Selected tenant page should not edit global building rows by accident
@@ -45,7 +45,7 @@ function NotificationRow({ notification, onEdit, onDelete }) {
               : 'bg-emerald-50 text-emerald-700'
           }`}
         >
-          {isBuildingNotification ? 'Building' : 'Personal'}
+          {isBuildingNotification ? 'Property' : 'Personal'}
         </span>
         <p className="mt-1 text-xs font-semibold text-slate-400">{targetLabel}</p>
       </td>
@@ -80,7 +80,7 @@ function NotificationRow({ notification, onEdit, onDelete }) {
               </button>
             </>
           ) : (
-            <span className="text-xs font-semibold text-slate-400">Building-wide</span>
+            <span className="text-xs font-semibold text-slate-400">Property-wide</span>
           )}
         </div>
       </td>

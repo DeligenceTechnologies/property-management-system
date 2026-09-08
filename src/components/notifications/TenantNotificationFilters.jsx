@@ -21,7 +21,7 @@ function TenantNotificationFilters({ filters, notificationTypes, onFilterChange 
         >
           <option value="all">All</option>
           <option value="personal">Personal</option>
-          <option value="building">Building</option>
+          <option value="building">Property</option>
         </select>
       </label>
 

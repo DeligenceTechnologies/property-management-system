@@ -42,3 +42,116 @@ select,
 textarea {
   font: inherit;
 }
+
+/* Shared portal presentation; status colours and login styles stay independent. */
+.portal-shell {
+  --portal-accent: #047857;
+  --portal-accent-hover: #065f46;
+  line-height: 1.5;
+}
+
+.portal-shell :where(button, input, select, textarea) {
+  border-radius: 0.75rem;
+}
+
+.portal-shell :where(button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])) {
+  min-height: 2.75rem;
+}
+
+.portal-shell :where(button) {
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.portal-shell :where(button:not(:disabled), a, select:not(:disabled)) {
+  cursor: pointer;
+}
+
+.portal-shell :where(button:disabled) {
+  cursor: not-allowed;
+}
+
+.portal-shell :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--portal-accent);
+  outline-offset: 3px;
+}
+
+.portal-shell :where(button.bg-emerald-600, button.bg-emerald-700, button.bg-violet-600, button.bg-violet-700, button.bg-blue-600, button.bg-sky-600) {
+  background-color: var(--portal-accent);
+  color: white;
+}
+
+.portal-shell :where(button.bg-emerald-600, button.bg-emerald-700, button.bg-violet-600, button.bg-violet-700, button.bg-blue-600, button.bg-sky-600):hover:not(:disabled) {
+  background-color: var(--portal-accent-hover);
+}
+
+.portal-shell :where(table) {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.portal-shell :where(thead) {
+  background-color: #f8fafc;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.portal-shell :where(th, td) {
+  padding: 0.875rem 1rem;
+  vertical-align: middle;
+}
+
+.portal-shell :where(tbody tr + tr) {
+  border-top: 1px solid #e2e8f0;
+}
+
+.portal-shell :where(tbody tr:hover) {
+  background-color: #f8fafc;
+}
+
+.portal-shell :where(.overflow-x-auto) {
+  overscroll-behavior-x: contain;
+}
+
+.portal-mobile-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 639px) {
+  .portal-shell :where(input, select, textarea) {
+    /* Avoid automatic zoom while entering form data on phones. */
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .portal-content {
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+  }
+
+  .portal-content :where(h1) {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+
+  .portal-content :where(h2) {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .portal-content :where(p, h1, h2, h3) {
+    overflow-wrap: anywhere;
+  }
+
+  .portal-content :where(.rounded-2xl.p-6, .rounded-2xl.p-8) {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-shell :where(button) {
+    transition: none;
+  }
+}

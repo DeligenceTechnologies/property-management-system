@@ -60,7 +60,7 @@ function GuestPassCard({ visit, onCancel, onCreateAnother }) {
     <section className="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
         {/* QR code */}
-        <div className="rounded-2xl bg-slate-50 p-4">
+        <div className="guest-qr-surface rounded-2xl bg-slate-50 p-4">
           <QRCodeCanvas id={`guest-qr-${visit.id}`} value={verificationUrl} size={180} />
         </div>
 
@@ -75,11 +75,11 @@ function GuestPassCard({ visit, onCancel, onCreateAnother }) {
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <p className="text-sm text-slate-500">
-              <span className="font-bold text-slate-700">Building:</span>{' '}
+              <span className="font-bold text-slate-700">Property:</span>{' '}
               {visit.building_id}
             </p>
             <p className="text-sm text-slate-500">
-              <span className="font-bold text-slate-700">Flat:</span> {visit.flat_number}
+              <span className="font-bold text-slate-700">Unit:</span> {visit.flat_number}
             </p>
             <p className="text-sm text-slate-500">
               <span className="font-bold text-slate-700">From:</span>{' '}

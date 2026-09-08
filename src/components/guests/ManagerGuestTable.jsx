@@ -27,8 +27,8 @@ function ManagerGuestTable({ visits, onViewDetails }) {
           <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <th className="px-4 py-3">Tenant Name</th>
-              <th className="px-4 py-3">Building</th>
-              <th className="px-4 py-3">Flat</th>
+              <th className="px-4 py-3">Property</th>
+              <th className="px-4 py-3">Unit</th>
               <th className="px-4 py-3">Guest Names</th>
               <th className="px-4 py-3">Count</th>
               <th className="px-4 py-3">Visit Date</th>

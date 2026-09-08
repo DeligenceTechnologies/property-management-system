@@ -141,7 +141,7 @@ function ManagerGuestInvitations() {
         </p>
         <h1 className="mt-2 text-3xl font-bold text-slate-950">Guest Invitations</h1>
         <p className="mt-2 text-sm text-slate-500">
-          See which tenant invited guests, for which building and flat, and when.
+          See which tenant invited guests, for which property and unit, and when.
         </p>
       </div>
 

@@ -384,7 +384,7 @@ function ManagerDashboard() {
               to="/manager/communication"
               icon={MessageSquareText}
               title="Communication"
-              description="Send documents and notifications to buildings or selected tenants."
+              description="Send documents and notifications to properties or selected tenants."
               colorClass="bg-emerald-50 text-emerald-700"
             />
             <ManagerActionCard

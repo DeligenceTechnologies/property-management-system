@@ -45,11 +45,11 @@ function ManagerGuestDetailsModal({ visit, onClose }) {
             {visit.computed_status}
           </p>
           <p className="text-sm text-slate-600">
-            <span className="font-bold text-slate-900">Building:</span>{' '}
+            <span className="font-bold text-slate-900">Property:</span>{' '}
             {visit.building_id}
           </p>
           <p className="text-sm text-slate-600">
-            <span className="font-bold text-slate-900">Flat:</span> {visit.flat_number}
+            <span className="font-bold text-slate-900">Unit:</span> {visit.flat_number}
           </p>
           <p className="text-sm text-slate-600">
             <span className="font-bold text-slate-900">From:</span>{' '}

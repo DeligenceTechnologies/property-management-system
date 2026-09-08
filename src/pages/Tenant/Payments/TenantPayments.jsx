@@ -60,6 +60,7 @@ function TenantPayments() {
   // State for payment dues and history rows
   const [paymentDues, setPaymentDues] = useState([])
   const [payments, setPayments] = useState([])
+  const [selectedCategory, setSelectedCategory] = useState('all')
 
   // State for loading and action feedback
   const [isLoading, setIsLoading] = useState(true)
@@ -119,10 +120,50 @@ function TenantPayments() {
     enabled: sessionChecked && isAuthenticated && profile?.role === 'tenant',
   })
 
+  // Build one clean category list from both dues and payment history.
+  const paymentCategories = useMemo(() => {
+    const categoriesByValue = new Map()
+    const allPaymentRows = [...paymentDues, ...payments]
+
+    allPaymentRows.forEach((payment) => {
+      const label = payment.category?.trim()
+      if (!label) return
+
+      const value = label.toLocaleLowerCase()
+      if (!categoriesByValue.has(value)) {
+        categoriesByValue.set(value, label)
+      }
+    })
+
+    return Array.from(categoriesByValue, ([value, label]) => ({ value, label })).sort(
+      (first, second) => first.label.localeCompare(second.label),
+    )
+  }, [paymentDues, payments])
+
+  // Apply the selected category to dues and payment history.
+  const filteredPaymentDues = useMemo(() => {
+    if (selectedCategory === 'all') return paymentDues
+
+    return paymentDues.filter(
+      (due) => due.category?.trim().toLocaleLowerCase() === selectedCategory,
+    )
+  }, [paymentDues, selectedCategory])
+
+  const filteredPayments = useMemo(() => {
+    if (selectedCategory === 'all') return payments
+
+    return payments.filter(
+      (payment) => payment.category?.trim().toLocaleLowerCase() === selectedCategory,
+    )
+  }, [payments, selectedCategory])
+
   // Calculate the visible unpaid dues
   const unpaidDues = useMemo(
-    () => paymentDues.filter((due) => due.status !== 'paid' && due.status !== 'cancelled'),
-    [paymentDues],
+    () =>
+      filteredPaymentDues.filter(
+        (due) => due.status !== 'paid' && due.status !== 'cancelled',
+      ),
+    [filteredPaymentDues],
   )
 
   // Calculate total amount still due
@@ -255,7 +296,7 @@ function TenantPayments() {
             <div>
               <p className="text-sm font-semibold text-slate-500">Paid Payments</p>
               <p className="mt-2 text-2xl font-bold text-slate-950">
-                {payments.filter((payment) => payment.status === 'paid').length}
+                {filteredPayments.filter((payment) => payment.status === 'paid').length}
               </p>
               <p className="mt-2 text-xs font-semibold text-slate-500">
                 Completed through Stripe
@@ -278,7 +319,24 @@ function TenantPayments() {
           <table className="min-w-215 w-full text-left">
             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
               <tr>
-                <th className="px-5 py-4">Category</th>
+                <th className="px-5 py-3">
+                  <div className="flex items-center gap-3">
+                    <span>Category</span>
+                    <select
+                      aria-label="Filter payments by category"
+                      value={selectedCategory}
+                      onChange={(event) => setSelectedCategory(event.target.value)}
+                      className="h-8 min-w-32 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold normal-case tracking-normal text-slate-700 outline-none focus:border-emerald-500"
+                    >
+                      <option value="all">All categories</option>
+                      {paymentCategories.map((category) => (
+                        <option key={category.value} value={category.value}>
+                          {category.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </th>
                 <th className="px-5 py-4">Description</th>
                 <th className="px-5 py-4">Billing Month</th>
                 <th className="px-5 py-4">Due Date</th>
@@ -288,18 +346,20 @@ function TenantPayments() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {paymentDues.length === 0 && (
+              {filteredPaymentDues.length === 0 && (
                 <tr>
                   <td
                     colSpan="7"
                     className="px-5 py-8 text-center text-sm font-semibold text-slate-500"
                   >
-                    No payment dues found.
+                    {selectedCategory === 'all'
+                      ? 'No payment dues found.'
+                      : 'No payment dues found for this category.'}
                   </td>
                 </tr>
               )}
 
-              {paymentDues.map((due) => {
+              {filteredPaymentDues.map((due) => {
                 // Calculate display status for this due
                 const displayStatus = getPaymentDueDisplayStatus(due)
                 const canPay = displayStatus === 'pending' || displayStatus === 'overdue'
@@ -365,18 +425,20 @@ function TenantPayments() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {payments.length === 0 && (
+              {filteredPayments.length === 0 && (
                 <tr>
                   <td
                     colSpan="5"
                     className="px-5 py-8 text-center text-sm font-semibold text-slate-500"
                   >
-                    No payment history found.
+                    {selectedCategory === 'all'
+                      ? 'No payment history found.'
+                      : 'No payment history found for this category.'}
                   </td>
                 </tr>
               )}
 
-              {payments.map((payment) => (
+              {filteredPayments.map((payment) => (
                 <tr key={payment.id}>
                   <td className="px-5 py-4 text-sm font-bold text-slate-900">
                     {payment.category}

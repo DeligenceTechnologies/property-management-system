@@ -10,7 +10,7 @@ function CommunicationActivityTable({ activity, onEdit, onDelete }) {
       <div>
         <h2 className="text-2xl font-bold text-slate-950">Recent Activity</h2>
         <p className="mt-2 text-sm text-slate-500">
-          Recent documents and notifications from tenant and building scopes.
+          Recent documents and notifications from tenant and property scopes.
         </p>
       </div>
 
