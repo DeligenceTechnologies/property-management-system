@@ -1,8 +1,10 @@
+import { publicationForm, publicationLabel } from '../../services/publicationSchedule'
+import CommunicationDocumentEditModal from './CommunicationDocumentEditModal'
 // Import React state for modal and upload form
 import { useEffect, useState } from 'react'
 
 // Import document action icons
-import { Download, Eye, EyeOff, RefreshCw, Trash2, Upload } from 'lucide-react'
+import { Download, Eye, EyeOff, Pencil, RefreshCw, Trash2, Upload } from 'lucide-react'
 
 // Import selected-tenant upload modal
 import ManagerDocumentUploadModal from './ManagerDocumentUploadModal'
@@ -12,6 +14,7 @@ import usePolling from '../../hooks/usePolling'
 
 // Import document service functions
 import {
+  updateDocumentMetadata,
   changeDocumentVisibility,
   deleteDocument,
   downloadDocument,
@@ -22,6 +25,21 @@ import {
 
 // TenantDocumentsSection shows documents for one selected tenant
 function TenantDocumentsSection({ tenant, currentUser, currentProfile }) {
+  const [editingDocument, setEditingDocument] = useState(null)
+  const [editForm, setEditForm] = useState({})
+  const [isEditing, setIsEditing] = useState(false)
+
+  const saveEdit = async (event) => {
+    event.preventDefault()
+    setIsEditing(true)
+    const { error } = await updateDocumentMetadata({ documentId: editingDocument.id, formValues: editForm })
+    setIsEditing(false)
+    if (error) { setErrorMessage(error.message); return }
+    setEditingDocument(null)
+    setSuccessMessage('Document updated.')
+    await loadDocuments()
+  }
+
   // State for selected tenant documents
   const [documents, setDocuments] = useState([])
 
@@ -316,10 +334,19 @@ function TenantDocumentsSection({ tenant, currentUser, currentProfile }) {
                     {document.flat_number || '-'}
                   </td>
                   <td className="px-4 py-4 text-sm font-semibold text-slate-600">
-                    {document.visible_to_tenant ? 'Yes' : 'No'}
+                    {publicationLabel(document)}
                   </td>
                   <td className="px-4 py-4">
                     <div className="flex items-center gap-2">
+                      <button type="button" title="Edit" aria-label="Edit document"
+                        onClick={() => {
+                          setErrorMessage('')
+                          setEditingDocument(document)
+                          setEditForm({ documentName: document.document_name, documentType: document.document_type, ...publicationForm(document) })
+                        }}
+                        className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-violet-50">
+                        <Pencil size={17} />
+                      </button>
                       {/* Download action */}
                       <button
                         type="button"
@@ -372,8 +399,15 @@ function TenantDocumentsSection({ tenant, currentUser, currentProfile }) {
         </div>
       </div>
 
+      <CommunicationDocumentEditModal
+        isOpen={Boolean(editingDocument)}
+        formValues={editForm} isSaving={isEditing} errorMessage={errorMessage}
+        onClose={() => !isEditing && setEditingDocument(null)}
+        onFormChange={setEditForm} onSubmit={saveEdit}
+      />
       {/* Upload modal for selected tenant */}
       <ManagerDocumentUploadModal
+        errorMessage={errorMessage}
         isOpen={isUploadModalOpen}
         formValues={formValues}
         selectedFile={selectedFile}

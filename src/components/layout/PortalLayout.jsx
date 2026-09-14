@@ -10,6 +10,7 @@ import { useDispatch } from 'react-redux'
 // Import icons for the shared portal layout
 import {
   BellRing,
+  CalendarClock,
   CalendarCheck,
   CreditCard,
   FileText,
@@ -27,6 +28,7 @@ import {
 
 // Import logout action that clears Supabase session and Redux state
 import { logoutUser } from '../../redux/slices/authSlice'
+import TenantNotificationBell from '../notifications/TenantNotificationBell'
 
 // PortalLayout is the common layout for dashboard and document pages
 function PortalLayout({ role, title, subtitle, userName, children }) {
@@ -105,6 +107,11 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
             label: 'Payments',
             path: '/manager/payments',
             icon: CreditCard,
+          },
+          {
+            label: 'Recurring Bills',
+            path: '/manager/recurring-bills',
+            icon: CalendarClock,
           },
         ]
       : []),
@@ -246,6 +253,7 @@ function PortalLayout({ role, title, subtitle, userName, children }) {
 
             {/* Header user area */}
             <div className="flex min-w-0 shrink-0 items-center gap-3">
+              {role === 'tenant' && <TenantNotificationBell />}
               <div ref={profileMenuRef} className="relative min-w-0">
                 {/* Profile dropdown button */}
                 <button

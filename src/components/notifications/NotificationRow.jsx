@@ -1,3 +1,4 @@
+import { publicationLabel } from '../../services/publicationSchedule'
 // Import action icons
 import { Edit, Trash2 } from 'lucide-react'
 
@@ -54,7 +55,7 @@ function NotificationRow({ notification, onEdit, onDelete }) {
       </td>
       <td className="px-4 py-4 text-sm text-slate-600">{createdDate}</td>
       <td className="px-4 py-4">
-        <NotificationBadge label={notification.visible_to_tenant ? 'Yes' : 'No'} />
+        <NotificationBadge label={publicationLabel(notification)} />
       </td>
       <td className="px-4 py-4">
         <div className="flex items-center gap-2">

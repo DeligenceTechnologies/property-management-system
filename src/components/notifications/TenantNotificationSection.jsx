@@ -1,3 +1,4 @@
+import { publicationForm } from '../../services/publicationSchedule'
 // Import React hooks for local state and page synchronization
 import { useEffect, useState } from 'react'
 
@@ -139,7 +140,7 @@ function TenantNotificationSection({ tenant, currentUser }) {
       title: notification.title,
       message: notification.message,
       notificationType: notification.notification_type,
-      visibleToTenant: notification.visible_to_tenant,
+      ...publicationForm(notification),
     })
     setModalErrorMessage('')
     setIsModalOpen(true)

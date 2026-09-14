@@ -135,20 +135,8 @@ export async function getCommunicationActivity() {
     { data: documentRows, error: documentError },
     { data: notificationRows, error: notificationError },
   ] = await Promise.all([
-    supabase
-      .from('documents')
-      .select(
-        'id, document_name, document_type, scope, tenant_id, building_id, target_all_buildings, visible_to_tenant, storage_path, file_size, uploaded_at',
-      )
-      .order('uploaded_at', { ascending: false })
-      .limit(10),
-    supabase
-      .from('notifications')
-      .select(
-        'id, title, message, notification_type, scope, tenant_id, building_id, target_all_buildings, visible_to_tenant, created_at',
-      )
-      .order('created_at', { ascending: false })
-      .limit(10),
+    recentAndScheduled('documents', 'uploaded_at'),
+    recentAndScheduled('notifications', 'created_at'),
   ])
 
   // Return the first Supabase error if either query fails
@@ -202,7 +190,7 @@ export async function getCommunicationActivity() {
     raw: notification,
   }))
 
-  // Combine, sort, and keep the newest 10 communication rows
+  // Combine recent history and scheduled items so pending deliveries remain editable.
   const activity = [...documentActivity, ...notificationActivity]
     .sort((firstItem, secondItem) => {
       const firstDate = new Date(firstItem.createdAt || 0).getTime()
@@ -210,11 +198,24 @@ export async function getCommunicationActivity() {
 
       return secondDate - firstDate
     })
-    .slice(0, 10)
-
   // Return combined communication activity
   return { activity, error: null }
 }
 
 // Export static list for dropdowns and reusable modal controls
 export const BUILDING_OPTIONS = STATIC_BUILDINGS
+
+// Retain the recent history and every scheduled item in the same Actions table.
+async function recentAndScheduled(table, dateColumn) {
+  const recent = await supabase.from(table).select('*').order(dateColumn, { ascending: false }).limit(10)
+  if (recent.error) return recent
+  const rows = new Map(recent.data.map((row) => [row.id, row]))
+  for (let offset = 0; ; offset += 500) {
+    const page = await supabase.from(table).select('*').not('scheduled_at', 'is', null)
+      .order('id').range(offset, offset + 499)
+    if (page.error) return page
+    page.data.forEach((row) => rows.set(row.id, row))
+    if (page.data.length < 500) break
+  }
+  return { data: [...rows.values()], error: null }
+}

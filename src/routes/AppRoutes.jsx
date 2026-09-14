@@ -12,6 +12,7 @@ import CommunicationCenter from '../pages/Manager/Communication/CommunicationCen
 import ManagerGuestInvitations from '../pages/Manager/Guests/ManagerGuestInvitations'
 import ManagerProfile from '../pages/Manager/Profile/ManagerProfile'
 import ManagerPayments from '../pages/Manager/Payments/ManagerPayments'
+import ManagerRecurringBills from '../pages/Manager/Payments/ManagerRecurringBills'
 import ManageTenants from '../pages/Manager/Tenants/ManageTenants'
 import TenantDetails from '../pages/Manager/Tenants/TenantDetails'
 import TenantAmenities from '../pages/Tenant/Amenities/TenantAmenities'
@@ -81,6 +82,9 @@ function AppRoutes() {
 
       {/* Manager rent and payments management route */}
       <Route path="/manager/payments" element={<ManagerPayments />} />
+
+      {/* Manager automatic monthly billing schedules route */}
+      <Route path="/manager/recurring-bills" element={<ManagerRecurringBills />} />
 
       {/* Manager tenant list route */}
       <Route path="/manager/tenants" element={<ManageTenants />} />

@@ -8,7 +8,14 @@ import { Link, Navigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 // Import icons for payment cards and buttons
-import { ArrowRight, CheckCircle2, CreditCard, ReceiptText, WalletCards } from 'lucide-react'
+import {
+  ArrowRight,
+  CalendarClock,
+  CheckCircle2,
+  CreditCard,
+  ReceiptText,
+  WalletCards,
+} from 'lucide-react'
 
 // Import the shared tenant portal layout
 import PortalLayout from '../../../components/layout/PortalLayout'
@@ -368,7 +375,13 @@ function TenantPayments() {
                 return (
                   <tr key={due.id} className="align-middle">
                     <td className="px-5 py-4 text-sm font-bold text-slate-900">
-                      {due.category}
+                      <span>{due.category}</span>
+                      {due.schedule_id && (
+                        <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-emerald-700">
+                          <CalendarClock size={13} />
+                          Recurring monthly
+                        </span>
+                      )}
                     </td>
                     <td className="px-5 py-4 text-sm text-slate-600">
                       {due.description || '-'}

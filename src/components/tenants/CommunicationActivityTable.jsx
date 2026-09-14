@@ -1,3 +1,4 @@
+import { publicationLabel } from '../../services/publicationSchedule'
 // Import action icons for table buttons
 import { Pencil, Trash2 } from 'lucide-react'
 
@@ -26,7 +27,7 @@ function CommunicationActivityTable({ activity, onEdit, onDelete }) {
       {/* Activity table */}
       {activity.length > 0 && (
         <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200">
-          <div className="overflow-x-auto">
+          <div className="max-h-105 overflow-auto">
             <table className="w-full min-w-245 text-left">
               <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                 <tr>
@@ -46,7 +47,7 @@ function CommunicationActivityTable({ activity, onEdit, onDelete }) {
                     </td>
                     <td className="px-4 py-4 font-semibold text-slate-950">{item.title}</td>
                     <td className="px-4 py-4 text-sm text-slate-600">{item.type}</td>
-                    <td className="px-4 py-4 text-sm text-slate-600">{item.createdDate}</td>
+                    <td className="px-4 py-4 text-sm text-slate-600">{item.createdDate}<p className="mt-1 text-xs">{publicationLabel(item.raw)}</p></td>
                     <td className="px-4 py-4">
                       <span className="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-700">
                         {item.kind}

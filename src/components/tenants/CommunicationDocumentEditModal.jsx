@@ -1,3 +1,4 @@
+import PublicationScheduleFields from '../common/PublicationScheduleFields'
 // Document types used when editing communication center documents
 const DOCUMENT_TYPES = [
   'Lease',
@@ -49,7 +50,7 @@ function CommunicationDocumentEditModal({
       onClick={handleBackdropClick}
     >
       <div
-        className="w-full max-w-xl rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
+        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:p-6"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Modal header */}
@@ -108,12 +109,15 @@ function CommunicationDocumentEditModal({
               ))}
             </select>
           </label>
+          <PublicationScheduleFields formValues={formValues} onFormChange={onFormChange} />
+
 
           {/* Visibility checkbox */}
           <label className="flex items-center gap-3 rounded-xl border border-slate-200 p-3">
             <input
               type="checkbox"
-              checked={formValues.visibleToTenant}
+              checked={formValues.deliveryMode === 'later' ? false : formValues.visibleToTenant}
+              disabled={formValues.deliveryMode === 'later'}
               onChange={(event) => updateField('visibleToTenant', event.target.checked)}
               className="h-4 w-4 accent-violet-700"
             />

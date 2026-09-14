@@ -1,3 +1,4 @@
+import PublicationScheduleFields from '../common/PublicationScheduleFields'
 // Notification types available to managers
 const NOTIFICATION_TYPES = [
   'General',
@@ -144,12 +145,15 @@ function ManagerNotificationModal({
               className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-slate-100 px-3 text-sm font-semibold text-slate-500"
             />
           </label>
+          <PublicationScheduleFields formValues={formValues} onFormChange={onFormChange} />
+
 
           {/* Boolean visibility checkbox */}
           <label className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 md:col-span-2">
             <input
               type="checkbox"
-              checked={formValues.visibleToTenant}
+              checked={formValues.deliveryMode === 'later' ? false : formValues.visibleToTenant}
+              disabled={formValues.deliveryMode === 'later'}
               onChange={(event) => updateField('visibleToTenant', event.target.checked)}
               className="h-4 w-4 accent-violet-700"
             />

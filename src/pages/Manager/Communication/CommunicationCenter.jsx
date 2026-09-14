@@ -1,3 +1,4 @@
+import { publicationForm } from '../../../services/publicationSchedule'
 // Import React hooks for local page state
 import { useEffect, useMemo, useState } from 'react'
 
@@ -570,7 +571,7 @@ function CommunicationCenter() {
         targetBuilding: activityItem.raw.target_all_buildings
           ? 'all'
           : activityItem.raw.building_id || '',
-        visibleToTenant: activityItem.raw.visible_to_tenant,
+        ...publicationForm(activityItem.raw),
       })
       setIsEditingNotificationModalOpen(true)
       return
@@ -580,7 +581,7 @@ function CommunicationCenter() {
     setEditDocumentForm({
       documentName: activityItem.raw.document_name,
       documentType: activityItem.raw.document_type,
-      visibleToTenant: activityItem.raw.visible_to_tenant,
+      ...publicationForm(activityItem.raw),
     })
     setIsEditingDocumentModalOpen(true)
   }

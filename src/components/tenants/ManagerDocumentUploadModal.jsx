@@ -1,3 +1,4 @@
+import PublicationScheduleFields from '../common/PublicationScheduleFields'
 // Document types used by manager uploads for a selected tenant
 const DOCUMENT_TYPES = [
   'Lease',
@@ -140,7 +141,8 @@ function ManagerDocumentUploadModal({
           <label className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 md:col-span-2">
             <input
               type="checkbox"
-              checked={formValues.visibleToTenant}
+              checked={formValues.deliveryMode === 'later' ? false : formValues.visibleToTenant}
+              disabled={formValues.deliveryMode === 'later'}
               onChange={(event) => updateField('visibleToTenant', event.target.checked)}
               className="h-4 w-4 accent-violet-700"
             />
@@ -148,6 +150,8 @@ function ManagerDocumentUploadModal({
               Visible to tenant
             </span>
           </label>
+          <PublicationScheduleFields formValues={formValues} onFormChange={onFormChange} />
+
 
           {/* Submit button */}
           <button

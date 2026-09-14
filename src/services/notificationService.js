@@ -1,3 +1,4 @@
+import { publicationValues } from './publicationSchedule'
 // Import the shared Supabase client
 import { supabase } from './supabaseClient'
 
@@ -31,6 +32,8 @@ export async function getNotificationsForSelectedTenant(tenantProfile) {
 
 // Function to create a personal notification for the selected tenant
 export async function createTenantNotification({ tenant, currentUser, formValues }) {
+  const publication = publicationValues(formValues)
+  if (publication.error) return { error: publication.error }
   // Insert title/message/type plus automatic personal scope and selected tenant id
   const { error } = await supabase.from('notifications').insert({
     title: formValues.title.trim(),
@@ -41,7 +44,7 @@ export async function createTenantNotification({ tenant, currentUser, formValues
     building_id: null,
     target_all_buildings: false,
     created_by: currentUser.id,
-    visible_to_tenant: formValues.visibleToTenant,
+    ...publication.values,
   })
 
   // Return create result
@@ -50,6 +53,8 @@ export async function createTenantNotification({ tenant, currentUser, formValues
 
 // Function to edit an existing selected tenant notification
 export async function updateTenantNotification({ notificationId, tenantId, formValues }) {
+  const publication = publicationValues(formValues)
+  if (publication.error) return { error: publication.error }
   // Managers can update notification content but keep scope and tenant identity stable
   const { error } = await supabase
     .from('notifications')
@@ -57,7 +62,7 @@ export async function updateTenantNotification({ notificationId, tenantId, formV
       title: formValues.title.trim(),
       message: formValues.message.trim(),
       notification_type: formValues.notificationType,
-      visible_to_tenant: formValues.visibleToTenant,
+      ...publication.values,
       updated_at: new Date().toISOString(),
     })
     .eq('id', notificationId)
@@ -70,6 +75,8 @@ export async function updateTenantNotification({ notificationId, tenantId, formV
 
 // Function to edit any communication center notification by id
 export async function updateCommunicationNotification({ notificationId, formValues }) {
+  const publication = publicationValues(formValues)
+  if (publication.error) return { error: publication.error }
   // Communication Center can edit personal or building notification content
   const { error } = await supabase
     .from('notifications')
@@ -77,7 +84,7 @@ export async function updateCommunicationNotification({ notificationId, formValu
       title: formValues.title.trim(),
       message: formValues.message.trim(),
       notification_type: formValues.notificationType,
-      visible_to_tenant: formValues.visibleToTenant,
+      ...publication.values,
       updated_at: new Date().toISOString(),
     })
     .eq('id', notificationId)
@@ -99,7 +106,7 @@ export async function deleteTenantNotification(notificationId) {
 }
 
 // Function to load personal and building notifications visible to the current tenant
-export async function getVisibleNotificationsForCurrentTenant(currentProfile) {
+export async function getVisibleNotificationsForCurrentTenant(currentProfile, { limit } = {}) {
   // Tenant id comes from Redux profile
   const tenantId = currentProfile.id
 
@@ -118,12 +125,16 @@ export async function getVisibleNotificationsForCurrentTenant(currentProfile) {
   visibilityFilter += ',and(scope.eq.building,target_all_buildings.eq.true)'
 
   // Load notifications the tenant is allowed to see
-  const { data: notifications, error } = await supabase
+  let query = supabase
     .from('notifications')
     .select('*')
     .eq('visible_to_tenant', true)
     .or(visibilityFilter)
     .order('created_at', { ascending: false })
+
+  // The header preview requests only five; the full page keeps its existing behaviour.
+  if (limit) query = query.limit(limit)
+  const { data: notifications, error } = await query
 
   // Stop if notifications could not load
   if (error) {
@@ -168,6 +179,8 @@ export async function getVisibleNotificationsForCurrentTenant(currentProfile) {
 
 // Function to create building notification
 export async function createBuildingNotification({ currentUser, formValues }) {
+  const publication = publicationValues(formValues)
+  if (publication.error) return { error: publication.error }
   // Allow manager to target all buildings with one notification row
   const isAllBuildings = formValues.targetBuilding === 'all'
 
@@ -181,7 +194,7 @@ export async function createBuildingNotification({ currentUser, formValues }) {
     building_id: isAllBuildings ? null : formValues.targetBuilding,
     target_all_buildings: isAllBuildings,
     created_by: currentUser.id,
-    visible_to_tenant: formValues.visibleToTenant,
+    ...publication.values,
   })
 
   // Return create result

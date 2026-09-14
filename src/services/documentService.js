@@ -1,3 +1,4 @@
+import { publicationValues } from './publicationSchedule'
 // Import the shared Supabase client
 import { supabase } from './supabaseClient'
 
@@ -198,6 +199,8 @@ export async function uploadDocument({
   currentProfile,
   tenantProfiles = [],
 }) {
+  const publication = publicationValues(formValues)
+  if (publication.error) return { error: publication.error }
   // Tenant id decides which tenant owns this document
   const tenantId = formValues.tenantId || currentUser.id
 
@@ -209,7 +212,9 @@ export async function uploadDocument({
 
   // Keep storage files organized by tenant folder
   const safeFileName = file.name.replaceAll(' ', '-')
-  const storagePath = `${tenantId}/${Date.now()}-${safeFileName}`
+  const storagePath = publication.values.scheduled_at
+    ? `scheduled-documents/${crypto.randomUUID()}/${safeFileName}`
+    : `${tenantId}/${Date.now()}-${safeFileName}`
 
   // Upload actual file bytes to Supabase Storage
   const { error: uploadError } = await supabase.storage
@@ -231,7 +236,7 @@ export async function uploadDocument({
     scope: 'personal',
     target_all_buildings: false,
     document_date: formValues.documentDate || null,
-    visible_to_tenant: formValues.visibleToTenant ?? true,
+    ...publication.values,
     storage_path: storagePath,
     file_size: file.size,
     building_id: propertyProfile.building_id,
@@ -257,12 +262,16 @@ export async function uploadDocumentForSelectedTenant({
   currentProfile,
   tenantProfile,
 }) {
+  const publication = publicationValues(formValues)
+  if (publication.error) return { error: publication.error }
   // Selected tenant comes from the dynamic route, not a dropdown
   const tenantId = tenantProfile.id
 
   // Keep storage files organized by tenant folder
   const safeFileName = file.name.replaceAll(' ', '-')
-  const storagePath = `${tenantId}/${Date.now()}-${safeFileName}`
+  const storagePath = publication.values.scheduled_at
+    ? `scheduled-documents/${crypto.randomUUID()}/${safeFileName}`
+    : `${tenantId}/${Date.now()}-${safeFileName}`
 
   // Upload actual file bytes to Supabase Storage
   const { error: uploadError } = await supabase.storage
@@ -283,7 +292,7 @@ export async function uploadDocumentForSelectedTenant({
     document_type: formValues.documentType,
     scope: 'personal',
     target_all_buildings: false,
-    visible_to_tenant: formValues.visibleToTenant,
+    ...publication.values,
     storage_path: storagePath,
     file_size: file.size,
     building_id: tenantProfile.building_id,
@@ -304,6 +313,8 @@ export async function uploadDocumentForSelectedTenant({
 
 // Function to upload building document
 export async function uploadBuildingDocument({ file, formValues, currentUser, currentProfile }) {
+  const publication = publicationValues(formValues)
+  if (publication.error) return { error: publication.error }
   // Allow manager to target all buildings with one metadata row
   const isAllBuildings = formValues.targetBuilding === 'all'
   const buildingId = isAllBuildings ? null : formValues.targetBuilding
@@ -311,7 +322,9 @@ export async function uploadBuildingDocument({ file, formValues, currentUser, cu
   // Keep building documents in a separate storage folder
   const safeFileName = file.name.replaceAll(' ', '-')
   const storageFolder = isAllBuildings ? 'all-buildings' : `building-${buildingId}`
-  const storagePath = `building-documents/${storageFolder}/${Date.now()}-${safeFileName}`
+  const storagePath = publication.values.scheduled_at
+    ? `scheduled-documents/${crypto.randomUUID()}/${safeFileName}`
+    : `building-documents/${storageFolder}/${Date.now()}-${safeFileName}`
 
   // Upload actual file bytes to Supabase Storage
   const { error: uploadError } = await supabase.storage
@@ -335,7 +348,7 @@ export async function uploadBuildingDocument({ file, formValues, currentUser, cu
     floor: null,
     flat_number: null,
     target_all_buildings: isAllBuildings,
-    visible_to_tenant: formValues.visibleToTenant,
+    ...publication.values,
     storage_path: storagePath,
     file_size: file.size,
     status: 'active',
@@ -356,7 +369,7 @@ export async function changeDocumentVisibility(documentId, visibleToTenant) {
   // Boolean values should be saved as true/false, not text
   const { error } = await supabase
     .from('documents')
-    .update({ visible_to_tenant: visibleToTenant })
+    .update({ visible_to_tenant: visibleToTenant, scheduled_at: null })
     .eq('id', documentId)
 
   // Return update result
@@ -365,13 +378,15 @@ export async function changeDocumentVisibility(documentId, visibleToTenant) {
 
 // Function to update document metadata from Communication Center
 export async function updateDocumentMetadata({ documentId, formValues }) {
+  const publication = publicationValues(formValues)
+  if (publication.error) return { error: publication.error }
   // Managers can edit document display fields without replacing the stored file
   const { error } = await supabase
     .from('documents')
     .update({
       document_name: formValues.documentName.trim(),
       document_type: formValues.documentType,
-      visible_to_tenant: formValues.visibleToTenant,
+      ...publication.values,
     })
     .eq('id', documentId)
 
@@ -390,7 +405,9 @@ export async function replaceDocumentFile({ document, file }) {
     document.scope === 'building'
       ? `building-documents/${buildingFolder}`
       : document.tenant_id
-  const storagePath = `${storageFolder}/${Date.now()}-${safeFileName}`
+  const storagePath = document.scheduled_at
+    ? `scheduled-documents/${crypto.randomUUID()}/${safeFileName}`
+    : `${storageFolder}/${Date.now()}-${safeFileName}`
 
   // Upload the new replacement file
   const { error: uploadError } = await supabase.storage
